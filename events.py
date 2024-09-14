@@ -7,6 +7,23 @@ import re
 QUOTES = r"(?:USDT|USDC|USDE|USD|PERP|EUR|BTC|ETH|USDⓈ)"
 
 
+KINDS = {
+    "bybit": {"new_crypto", "delistings", "maintenance_updates"},
+    "okx": {"announcements-new-listings", "announcements-delistings", "announcements-others",
+            "announcements-trading-updates", "announcements-api",
+            "announcements-deposit-withdrawal-suspension-resumption"},
+}
+# Products that are not trading or network changes.
+SKIP = re.compile(r"\bconvert\b|byvotes|savings|\bearn\b(?!.*(perpetual|margin))|dual investment|dual asset|"
+                  r"discount buy|staking|\bweb3\b|\bIDO\b|launchpool|launchpad|copy trading|"
+                  r"airdrop|\bcard\b|\bp2p\b|terms & conditions|trading bot|competition|\bMT5\b|equity|equities|"
+                  r"tradfi", re.I)
+PERP = re.compile(r"perp|future|contract|swaps\b", re.I)
+TYPES = ["delist_perp", "delist_other", "list_perp", "list_other", "risk", "network"]
+FAMILY = {"delist_perp": "delist", "delist_other": "delist", "list_perp": "list", "list_other": "list",
+          "risk": "risk", "network": "network"}
+
+
 # Capital-letter words that are also tickers. These count only next to a quote currency,
 # in brackets, or inside a list of other tickers.
 # Bitcoin and ether are the market yardstick, and USDC is a dollar, so none is an event coin.
@@ -60,3 +77,24 @@ def extract(text: str, names) -> list[str]:
     for m in re.finditer(r"(?:[Dd]iscontinuation\s+of|[Dd]elist(?:ing)?(?: of)?|[Ll]ist(?:ing)?(?: of)?|[Ll]aunch|[Ss]upport)\s+([A-Z0-9]{1,15})(?=\s*(?:$|as\b|spot|perp|margin|crypto|token|on\b))", text):
         add(m.group(1), m.start(1))
     return sorted(found, key=found.get)
+
+
+def classify(source: str, kind: str, title: str) -> str | None:
+    if kind not in KINDS[source] or SKIP.search(title):
+        return None
+    low = title.lower()
+    perp = bool(PERP.search(title))
+    if re.search(r"delist|discontinu|offline|removal of|closure", low):
+        return "delist_perp" if perp else "delist_other"
+    if re.search(r"risk limit|position tier|leverage adjust|margin tier|margin ratio|collateral|discount rate|funding|"
+                 r"tick size|price limit|order quantit|order size|insurance fund|component|index|interest|"
+                 r"margin requirement|minimum order", low):
+        return "risk"
+    if re.search(r"network|upgrade|deposit|withdraw|hard fork|hardfork|migration|mainnet|maintenance|rebrand|"
+                 r"redenominat|token swap|contract swap", low):
+        # "New listing ... deposit to win" is a listing.
+        if not re.search(r"new listing|will list|to list", low):
+            return "network"
+    if re.search(r"\blist(s|ed|ing|ings)?\b|launch|now live|enable|available|introduc|new .*contract", low):
+        return "list_perp" if perp else "list_other"
+    return None

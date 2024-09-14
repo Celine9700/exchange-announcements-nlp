@@ -20,3 +20,15 @@ NAMES = {"PEPE", "SHIB", "ATOM", "T", "BNT", "PAXG", "W", "JST", "GAS", "HNT", "
 ])
 def test_extraction(text, coins):
     assert ev.extract(text, NAMES) == coins
+
+
+@pytest.mark.parametrize("title, kind", [
+    ("Delisting of AUSDT Perpetual Contract", "delist_perp"), ("Delisting of A and B", "delist_other"),
+    ("New Listing: AUSDT Perpetual Contract, with up to 25x leverage", "list_perp"),
+    ("Risk Limit Adjustment for AUSDT Perpetual Contract", "risk"),
+    ("Bybit to Support A (A) v2 Network Upgrade", "network"), ("Bybit Card cashback", None),
+])
+def test_kinds(title, kind):
+    source_kind = {"delist_perp": "delistings", "delist_other": "delistings", "list_perp": "new_crypto"}
+    assert ev.classify("bybit", source_kind.get(kind, "maintenance_updates"), title) == kind
+    assert ev.classify("bybit", "latest_activities", title) is None

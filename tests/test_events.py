@@ -32,3 +32,17 @@ def test_kinds(title, kind):
     source_kind = {"delist_perp": "delistings", "delist_other": "delistings", "list_perp": "new_crypto"}
     assert ev.classify("bybit", source_kind.get(kind, "maintenance_updates"), title) == kind
     assert ev.classify("bybit", "latest_activities", title) is None
+
+
+def notice(i, hours, coins, source="bybit", kind="delist_perp"):
+    return dict(id=str(i), published=hours * ev.HOUR, coins=coins, source=source, type=kind)
+
+
+def test_copies_share_a_group_and_only_the_first_counts():
+    e = [notice(0, 0, ["A"]), notice(1, 30, ["A", "B"], "okx"), notice(2, 90, ["B"], "okx", "risk"),
+         notice(3, 500, ["A"]), notice(4, 1, ["C"])]
+    ev.group(e)
+    assert e[0]["group"] == e[1]["group"] == e[2]["group"]  # chained through B
+    assert len({e[0]["group"], e[3]["group"], e[4]["group"]}) == 3
+    rows = [(r["id"], r["coin"]) for r in ev.first_mentions(e)]
+    assert ("1", "A") not in rows and ("1", "B") in rows and ("2", "B") in rows and ("3", "A") in rows

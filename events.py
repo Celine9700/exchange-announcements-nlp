@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import re
 
+HOUR = 3_600_000
+DAY = 24 * HOUR
+
 
 QUOTES = r"(?:USDT|USDC|USDE|USD|PERP|EUR|BTC|ETH|USDⓈ)"
 
@@ -98,3 +101,44 @@ def classify(source: str, kind: str, title: str) -> str | None:
     if re.search(r"\blist(s|ed|ing|ings)?\b|launch|now live|enable|available|introduc|new .*contract", low):
         return "list_perp" if perp else "list_other"
     return None
+
+
+def group(events: list[dict], window: int = 72 * HOUR) -> None:
+    """Give one group number to announcements that share a coin within `window`, chained.
+
+    Any shared coin links two announcements, whatever their type, so a delisting on one
+    exchange and its copy on another always land in the same group.
+    """
+    parent = list(range(len(events)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    last: dict[str, int] = {}
+    for i in sorted(range(len(events)), key=lambda k: events[k]["published"]):
+        for coin in events[i]["coins"]:
+            j = last.get(coin)
+            if j is not None and events[i]["published"] - events[j]["published"] <= window:
+                parent[root(i)] = root(j)
+            last[coin] = i
+    names: dict[int, int] = {}
+    for i in sorted(range(len(events)), key=lambda k: events[k]["published"]):
+        events[i]["group"] = names.setdefault(root(i), len(names))
+
+
+def first_mentions(events: list[dict], window: int = 72 * HOUR) -> list[dict]:
+    """One row per coin and announcement, dropping later copies of the same coin and family."""
+    seen: dict[tuple, int] = {}
+    rows = []
+    for e in sorted(events, key=lambda k: (k["published"], k["id"])):
+        for coin in e["coins"]:
+            key = (coin, FAMILY[e["type"]])
+            before = seen.get(key)
+            seen[key] = e["published"]
+            if before is None or e["published"] - before > window:
+                rows.append({**{k: v for k, v in e.items() if k != "coins"}, "coin": coin,
+                             "n_coins": len(e["coins"])})
+    return rows

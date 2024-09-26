@@ -45,3 +45,24 @@ def keyword_row(text: str, at: int) -> list[float]:
     hours = (when - at) / ev.HOUR if when else 0.0
     return flags + [float(np.log(float(lever.group(1)))) if lever else 0.0, float(bool(lever)),
                     float(np.log1p(min(max(hours, 0.0), 24 * 30))), float(when is not None)]
+
+
+def mask(text: str, names) -> str:
+    """Hide coin names, dates and numbers so a model cannot simply remember a coin or a month."""
+    text = text.replace("USD\u24c8", "USD")
+    text = re.sub(r"\b[A-Z0-9]{1,15}?[/\-_]?(?:USDT|USDC|USDE|USD|PERP)(?:PERP)?\b", COIN_WORD, text)
+    text = re.sub(r"\(\$?[A-Z0-9]{1,15}\)", COIN_WORD, text)
+
+    def hide(m: re.Match) -> str:
+        word = m.group()
+        if word in ev.WORDS or word.isdigit():
+            return word
+        return COIN_WORD if len(word) > 1 or ev.base_name(word) in names else word
+
+    text = re.sub(r"\b[A-Z0-9]+\b", hide, text)
+    # "Support ZetaChain (ZETA)" also gives the coin away by its project name.
+    text = re.sub(rf"\b([Ss]upport|[Ll]ist|of)\s+(?:[A-Z][\w.&'-]*\s+){{1,3}}{COIN_WORD}", rf"\1 {COIN_WORD}", text)
+    text = re.sub(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b\.?", "month", text)
+    text = re.sub(r"v?\d[\d.,:]*(?:AM|PM|x)?", " num ", text)
+    text = re.sub(rf"{COIN_WORD}(?:[\s,&]*(?:and\s+)?{COIN_WORD})+", COIN_WORD + " list", text)
+    return re.sub(r"\s+", " ", text).strip().lower()

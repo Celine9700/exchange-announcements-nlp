@@ -63,3 +63,28 @@ class TextBlock:
 
     def __call__(self, d: dict, i: np.ndarray) -> np.ndarray:
         return self.scale(self._raw(d, i)) * d["event"][i][:, None]
+
+
+def fit_predict(name: str, d: dict, train: np.ndarray, test: np.ndarray, y: np.ndarray, p: dict,
+                keep: dict | None = None) -> np.ndarray:
+    """Fit on `train` rows, forecast `test` rows. `p` holds the settings fixed in the protocol."""
+    w = d["weight"] * np.where(d["event"], 1.0, p["control_weight"])
+    if name == "zero":
+        return np.zeros(len(test))
+    if name == "mean":
+        real = train[d["event"][train]]
+        return np.full(len(test), np.average(y[real], weights=w[real]))
+    market = scaler(d["market"][train], w[train])
+    columns = [(market(d["market"][train]), market(d["market"][test]), p["market_penalty"])]
+    if name != "market":
+        columns.append((type_matrix(d, train), type_matrix(d, test), p["type_penalty"]))
+    if name in TEXT:
+        block = TextBlock(name, p["text_size"]).fit(d, train)
+        columns.append((block(d, train), block(d, test), p["text_penalty"]))
+    a, b = np.hstack([c[0] for c in columns]), np.hstack([c[1] for c in columns])
+    penalty = np.concatenate([np.full(c[0].shape[1], c[2], float) for c in columns])
+    predict, beta = ridge(a, y[train], w[train], penalty)
+    if keep is not None:
+        keep["beta"], keep["sizes"] = beta, [c[0].shape[1] for c in columns]
+        keep["block"] = block if name in TEXT else None
+    return predict(b)

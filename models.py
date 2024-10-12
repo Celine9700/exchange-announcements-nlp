@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import numpy as np
 from sklearn.decomposition import PCA, TruncatedSVD
+from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from events import TYPES
 
-NAMES = ["zero", "mean", "market", "type", "keywords", "tfidf", "embedding"]
-TEXT = {"keywords", "tfidf", "embedding"}
+NAMES = ["zero", "mean", "market", "type", "keywords", "tfidf", "embedding", "trees_type", "trees_tfidf"]
+TEXT = {"keywords", "tfidf", "embedding", "trees_tfidf"}
 
 
 def scaler(x: np.ndarray, w: np.ndarray):
@@ -79,9 +80,14 @@ def fit_predict(name: str, d: dict, train: np.ndarray, test: np.ndarray, y: np.n
     if name != "market":
         columns.append((type_matrix(d, train), type_matrix(d, test), p["type_penalty"]))
     if name in TEXT:
-        block = TextBlock(name, p["text_size"]).fit(d, train)
+        block = TextBlock(name.replace("trees_", ""), p["text_size"]).fit(d, train)
         columns.append((block(d, train), block(d, test), p["text_penalty"]))
     a, b = np.hstack([c[0] for c in columns]), np.hstack([c[1] for c in columns])
+    if name.startswith("trees"):
+        model = HistGradientBoostingRegressor(max_iter=p["trees"], learning_rate=0.05, max_leaf_nodes=8,
+                                              min_samples_leaf=40, l2_regularization=10.0, random_state=0,
+                                              early_stopping=False)
+        return model.fit(a, y[train], sample_weight=w[train]).predict(b)
     penalty = np.concatenate([np.full(c[0].shape[1], c[2], float) for c in columns])
     predict, beta = ridge(a, y[train], w[train], penalty)
     if keep is not None:

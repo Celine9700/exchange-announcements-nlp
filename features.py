@@ -8,6 +8,59 @@ import numpy as np
 import events as ev
 
 
+MINUTE = 60_000
+MARKET_COINS = ("BTCUSDT", "ETHUSDT")
+NEED = 45  # minutes with data required in every hour-long window
+MARKET_NAMES = ["depth_hour_vs_day", "depth_10m_vs_hour", "depth_change_yesterday", "market_depth_hour_vs_day",
+                "market_change_yesterday", "log_depth_day", "log_vol_hour", "log_vol_day", "volume_hour_vs_day",
+                "log_volume_day", "return_hour", "abs_return_hour", "abs_return_5m", "return_day", "bid_share",
+                "market_return_hour", "market_log_vol_hour", "hour_sin", "hour_cos", "weekend"]
+TARGETS = ["depth", "volatility", "volume", "abs_return", "return"]
+
+
+def decision_minute(at: int, delay_s: int) -> int:
+    """First whole minute that starts at or after the announcement plus the assumed delay."""
+    return -((-(at + delay_s * 1000)) // MINUTE)
+
+
+def mean_log(x: np.ndarray, need: int) -> float:
+    good = np.isfinite(x) & (x > 0)
+    return float(np.log(x[good]).mean()) if good.sum() >= need else np.nan
+
+
+def log_vol(close: np.ndarray, need: int) -> float:
+    r = np.diff(np.log(close))
+    r = r[np.isfinite(r)]
+    return float(0.5 * np.log(np.mean(r**2) + 1e-10)) if len(r) >= need else np.nan
+
+
+def past(block: np.ndarray) -> dict:
+    """Summary of the 25 hours before the decision. `block` has exactly 1,500 rows."""
+    assert len(block) == 1500
+    depth, close, volume = block[:, 0], block[:, 6], block[:, 7]
+    share = block[-60:, 1]
+    hour, day = mean_log(depth[-60:], NEED), mean_log(depth[-1440:], 1080)
+
+    def back(k: int) -> float:
+        return float(np.log(close[-1] / close[-1 - k]))
+
+    v1, v24 = np.nansum(volume[-60:]), np.nansum(volume[-1440:])
+    return dict(before=hour, day=day, ten=mean_log(depth[-10:], 6) - hour,
+                yesterday=mean_log(depth[60:120], NEED) - mean_log(depth[:60], NEED),
+                vol1=log_vol(close[-61:], NEED), vol24=log_vol(close[-1440:], 1080),
+                volume1=float(np.log(v1 + 1) - np.log(v24 / 24 + 1)), volume24=float(np.log(v24 + 1)),
+                r1=back(60), r5=back(5), r24=back(1440),
+                share=float(np.nanmean(share)) if np.isfinite(share).any() else np.nan)
+
+
+def future(block: np.ndarray, before: float, last: float) -> dict:
+    """Outcomes in the hour from the decision on. `block` has exactly 60 rows."""
+    assert len(block) == 60
+    close = np.concatenate([[last], block[:, 6]])
+    return dict(depth=mean_log(block[:, 0], NEED) - before, volatility=log_vol(close, NEED),
+                volume=float(np.log(np.nansum(block[:, 7]) + 1)), ret=float(np.log(block[-1, 6] / last)))
+
+
 COIN_WORD = "acoin"
 KEYWORDS = {
     "postpone": r"postpon|delay|on hold", "done": r"complet|resum|successful|resolved|has listed",

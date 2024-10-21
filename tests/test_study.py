@@ -52,3 +52,23 @@ def test_control_hours_get_no_text_and_no_kind():
     rows = np.arange(len(d["group"]))
     block = models.TextBlock("tfidf", 3).fit(d, rows)
     assert not block(d, rows)[~d["event"]].any() and not models.type_matrix(d, rows)[~d["event"]].any()
+
+
+@pytest.mark.parametrize("name", models.NAMES)
+def test_later_rows_cannot_change_earlier_forecasts(name):
+    d = toy()
+    y = d["target"][:, 0]
+    edges = [40 * ev.DAY, 60 * ev.DAY, 80 * ev.DAY]
+    use = np.ones(len(y), bool)
+    a = study.walk(name, d, edges, y, SET, use)
+    late = d["group"] >= 60
+    changed = {k: v.copy() for k, v in d.items()}
+    changed["market"][late] += 5
+    changed["text"][late] = "something else entirely new"
+    changed["keywords"][late] = changed["embedding"][late] = 9.0
+    b = study.walk(name, changed, edges, np.where(late, y + 100, y), SET, use)
+    early = d["event"] & (d["group"] >= 40) & ~late
+    assert np.isfinite(a[early]).all() and np.array_equal(a[early], b[early])
+    # Within a period, an outcome being forecast must not matter either.
+    c = study.walk(name, d, edges, np.where(late, y + 100, y), SET, use)
+    assert np.array_equal(a[early | late], c[early | late], equal_nan=True)

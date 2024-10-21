@@ -2,8 +2,10 @@ import numpy as np
 import pytest
 from sklearn.linear_model import Ridge
 
+import events as ev
 import features as ft
 import models
+import study
 
 
 def test_text_hides_coins_dates_and_numbers():
@@ -25,3 +27,48 @@ def test_ridge_matches_scikit_learn():
     x, y, w = rng.normal(size=(80, 6)), rng.normal(size=80), rng.uniform(.1, 2, 80)
     ours, _ = models.ridge(x, y, w, np.full(6, 7.0))
     assert np.allclose(ours(x), Ridge(alpha=7.0).fit(x, y, sample_weight=w).predict(x))
+
+
+def toy(n=240, seed=0):
+    """Made-up rows: three per group, one event and two controls."""
+    rng = np.random.default_rng(seed)
+    group = np.repeat(np.arange(n // 3, dtype=np.int64), 3)
+    event = np.tile([True, False, False], n // 3)
+    words = np.array(["list spot pair", "risk limit change", "network upgrade notice", "tick size change"], object)
+    pick = rng.integers(0, 4, n // 3).repeat(3)
+    d = dict(group=group, event=event, start=group * ev.DAY, end=group * ev.DAY + ev.HOUR,
+             market=rng.normal(size=(n, 20)), text=words[pick], type=np.array(ev.TYPES)[pick % 3],
+             source=np.where(pick > 1, "okx", "bybit"), n_coins=np.ones(n),
+             keywords=rng.normal(size=(n, 5)), embedding=rng.normal(size=(n, 16)), target=rng.normal(size=(n, 5)))
+    d["weight"] = study.weights(d)
+    return d
+
+
+SET = dict(control_weight=1.0, market_penalty=30, type_penalty=10, text_penalty=30, text_size=3, trees=5)
+
+
+def test_control_hours_get_no_text_and_no_kind():
+    d = toy()
+    rows = np.arange(len(d["group"]))
+    block = models.TextBlock("tfidf", 3).fit(d, rows)
+    assert not block(d, rows)[~d["event"]].any() and not models.type_matrix(d, rows)[~d["event"]].any()
+
+
+@pytest.mark.parametrize("name", models.NAMES)
+def test_later_rows_cannot_change_earlier_forecasts(name):
+    d = toy()
+    y = d["target"][:, 0]
+    edges = [40 * ev.DAY, 60 * ev.DAY, 80 * ev.DAY]
+    use = np.ones(len(y), bool)
+    a = study.walk(name, d, edges, y, SET, use)
+    late = d["group"] >= 60
+    changed = {k: v.copy() for k, v in d.items()}
+    changed["market"][late] += 5
+    changed["text"][late] = "something else entirely new"
+    changed["keywords"][late] = changed["embedding"][late] = 9.0
+    b = study.walk(name, changed, edges, np.where(late, y + 100, y), SET, use)
+    early = d["event"] & (d["group"] >= 40) & ~late
+    assert np.isfinite(a[early]).all() and np.array_equal(a[early], b[early])
+    # Within a period, an outcome being forecast must not matter either.
+    c = study.walk(name, d, edges, np.where(late, y + 100, y), SET, use)
+    assert np.array_equal(a[early | late], c[early | late], equal_nan=True)

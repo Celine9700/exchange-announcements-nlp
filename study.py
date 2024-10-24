@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
+import events as ev
 import models
 
 
@@ -29,3 +30,35 @@ def walk(name: str, d: dict, edges: list[int], y: np.ndarray, p: dict, only: np.
             assert not set(d["group"][train]) & set(d["group"][test])
             out[test] = models.fit_predict(name, d, train, test, y, p)
     return out
+
+
+def group_means(d: dict, value: np.ndarray, use: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Average within each group, with the UTC day the group began."""
+    g, back = np.unique(d["group"][use], return_inverse=True)
+    mean = np.bincount(back, value[use]) / np.bincount(back)
+    day = np.zeros(len(g), int)
+    day[back] = d["start"][use] // ev.DAY
+    return mean, day
+
+
+def boot(columns: np.ndarray, day: np.ndarray, reps: int = 10_000, block: int = 7, seed: int = 1) -> np.ndarray:
+    """Resample blocks of consecutive calendar days and return the mean of each column."""
+    slot = (day - day.min()) // block
+    k = slot.max() + 1
+    total = np.stack([np.bincount(slot, c, k) for c in columns.T], 1)
+    count = np.bincount(slot, minlength=k)
+    pick = np.random.default_rng(seed).integers(0, k, (reps, k))
+    return total[pick].sum(1) / count[pick].sum(1)[:, None]
+
+
+def compare(d: dict, y, base, other, use) -> dict:
+    """How much lower the squared error of `other` is, in percent of the error of `base`."""
+    a, day = group_means(d, (y - base) ** 2, use)
+    b, _ = group_means(d, (y - other) ** 2, use)
+    draws = boot(np.column_stack([a, b]), day)
+    gain = 100 * (1 - draws[:, 1] / draws[:, 0])
+    point = 100 * (1 - b.mean() / a.mean())
+    p = 2 * min((gain <= 0).mean(), (gain >= 0).mean())
+    return dict(base_mse=float(a.mean()), other_mse=float(b.mean()), gain_percent=float(point),
+                interval=[float(q) for q in np.quantile(gain, [0.025, 0.975])], p=float(max(p, 1e-4)),
+                se=float(gain.std()), groups=int(len(a)), rows=int(use.sum()))

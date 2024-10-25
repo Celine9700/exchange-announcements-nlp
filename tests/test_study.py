@@ -72,3 +72,7 @@ def test_later_rows_cannot_change_earlier_forecasts(name):
     # Within a period, an outcome being forecast must not matter either.
     c = study.walk(name, d, edges, np.where(late, y + 100, y), SET, use)
     assert np.array_equal(a[early | late], c[early | late], equal_nan=True)
+
+
+def test_holm_by_hand():
+    assert study.holm({"a": .01, "b": .04, "c": .03}) == pytest.approx({"a": .03, "c": .06, "b": .06})

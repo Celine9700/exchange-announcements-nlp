@@ -62,3 +62,11 @@ def compare(d: dict, y, base, other, use) -> dict:
     return dict(base_mse=float(a.mean()), other_mse=float(b.mean()), gain_percent=float(point),
                 interval=[float(q) for q in np.quantile(gain, [0.025, 0.975])], p=float(max(p, 1e-4)),
                 se=float(gain.std()), groups=int(len(a)), rows=int(use.sum()))
+
+
+def holm(ps: dict[str, float]) -> dict[str, float]:
+    out, worst = {}, 0.0
+    for i, (k, v) in enumerate(sorted(ps.items(), key=lambda kv: kv[1])):
+        worst = max(worst, min(1.0, v * (len(ps) - i)))
+        out[k] = worst
+    return out

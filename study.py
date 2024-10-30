@@ -70,3 +70,20 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
         worst = max(worst, min(1.0, v * (len(ps) - i)))
         out[k] = worst
     return out
+
+
+def event_study(d: dict, use: np.ndarray, column: int = 0) -> dict:
+    """Outcome minus the average of the same coin's control hours, by type, with intervals."""
+    controls: dict[int, list[float]] = {}
+    for i in np.flatnonzero(~d["event"]):
+        controls.setdefault(d["rows"][i]["row"], []).append(d["target"][i, column])
+    diff = np.array([d["target"][i, column] - np.mean(controls[r["row"]]) if d["event"][i] and r["row"] in controls
+                     else np.nan for i, r in enumerate(d["rows"])])
+    out = {}
+    for t in ["all", *ev.TYPES]:
+        mask = use & np.isfinite(diff) & ((d["type"] == t) | (t == "all"))
+        if mask.sum() >= 8:
+            m, day = group_means(d, diff, mask)
+            q = np.quantile(boot(m[:, None], day)[:, 0], [0.025, 0.975])
+            out[t] = dict(mean=float(m.mean()), interval=[float(v) for v in q], groups=len(m), rows=int(mask.sum()))
+    return out

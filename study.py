@@ -72,6 +72,16 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
     return out
 
 
+def shifted(d: dict) -> dict:
+    """Pretend each announcement came a week earlier: the week-before control plays the event."""
+    out = dict(d, event=d["lag"] == 7)
+    keep = d["lag"] != 0
+    out = {k: (v[keep] if isinstance(v, np.ndarray) and len(v) == len(keep) else v) for k, v in out.items()}
+    out["rows"] = [r for r, k in zip(d["rows"], keep) if k]
+    out["weight"] = weights(out)
+    return out
+
+
 def event_study(d: dict, use: np.ndarray, column: int = 0) -> dict:
     """Outcome minus the average of the same coin's control hours, by type, with intervals."""
     controls: dict[int, list[float]] = {}

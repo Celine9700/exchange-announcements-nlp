@@ -1,6 +1,9 @@
 import pytest
 
 import events as ev
+import store
+
+T0 = 1_710_000_000_000
 
 
 NAMES = {"PEPE", "SHIB", "ATOM", "T", "BNT", "PAXG", "W", "JST", "GAS", "HNT", "ALPHA", "LUNA", "AI", "BTC"}
@@ -46,3 +49,20 @@ def test_copies_share_a_group_and_only_the_first_counts():
     assert len({e[0]["group"], e[3]["group"], e[4]["group"]}) == 3
     rows = [(r["id"], r["coin"]) for r in ev.first_mentions(e)]
     assert ("1", "A") not in rows and ("1", "B") in rows and ("2", "B") in rows and ("3", "A") in rows
+
+
+def bybit(**change):
+    item = dict(title="Delisting of A", description="", type={"key": "delistings"}, tags=[],
+                url="https://x/en/a-notice/", dateTimestamp=T0, publishTime=T0 + 60_000,
+                startDateTimestamp=0, endDateTimestamp=1_047_808_800_000)
+    return dict(retCode=0, result=dict(list=[{**item, **change}]))
+
+
+def test_later_time_is_used_and_units_are_checked():
+    row = store.parse_bybit(bybit())[0]
+    assert row["published"] == T0 + 60_000 and row["effective_end"] is None
+    assert store.parse_bybit(bybit(dateTimestamp=T0 + 90_000))[0]["published"] == T0 + 90_000
+    assert store.parse_bybit(bybit(publishTime=None))[0]["time_a"] is None
+    for wrong in (T0 // 1000, T0 * 1000):
+        with pytest.raises(ValueError):
+            store.parse_bybit(bybit(publishTime=wrong))

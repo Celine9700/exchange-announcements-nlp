@@ -66,3 +66,11 @@ def test_later_time_is_used_and_units_are_checked():
     for wrong in (T0 // 1000, T0 * 1000):
         with pytest.raises(ValueError):
             store.parse_bybit(bybit(publishTime=wrong))
+
+
+def test_an_edit_adds_a_version_and_keeps_the_first():
+    db = store.connect(":memory:")
+    assert len(store.save(db, store.parse_bybit(bybit()), 10, False)) == 1
+    assert store.save(db, store.parse_bybit(bybit()), 20, False) == []
+    assert len(store.save(db, store.parse_bybit(bybit(title="Delisting of A postponed")), 30, False)) == 1
+    assert db.execute("select first_receipt from versions order by 1").fetchall() == [(10,), (30,)]

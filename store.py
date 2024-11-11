@@ -8,6 +8,8 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import duckdb
@@ -28,6 +30,23 @@ create table if not exists versions (
   sha256 varchar, first_receipt bigint, backfill boolean,
   primary key (source, id, sha256))
 """
+
+
+def fetch(url: str, tries: int = 6) -> bytes:
+    """GET with a generic agent, backing off on rate limits and server errors."""
+    for attempt in range(tries):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": AGENT})
+            with urllib.request.urlopen(request, timeout=60) as reply:
+                return reply.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (403, 429, 500, 502, 503, 504) or attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2.0 * 2**attempt)
+    raise RuntimeError("unreachable")
 
 
 def check_ms(value) -> int:

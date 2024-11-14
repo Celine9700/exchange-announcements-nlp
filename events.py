@@ -1,7 +1,11 @@
 """Turn announcements into events: which coins, what kind, and which copies belong together."""
 from __future__ import annotations
 
+import datetime as dt
+import json
 import re
+
+from store import DATA, ROOT
 
 HOUR = 3_600_000
 DAY = 24 * HOUR
@@ -45,6 +49,43 @@ def base_name(ticker: str) -> str:
     ticker = re.sub(r"^(10{3,7}|1M)(?=[A-Z])", "", ticker)
     ticker = re.sub(r"(?<=[A-Z]{3})1000$", "", ticker)
     return ALIAS.get(ticker, ticker)
+
+
+def coin_table() -> dict[str, dict]:
+    """Coin name to Binance symbol and the days its depth files exist."""
+    return json.loads((ROOT / "coins.json").read_text())
+
+
+def build_coin_table() -> None:
+    cover = json.loads((DATA / "coverage.json").read_text())
+    info = json.loads((DATA / "exinfo.json").read_text())
+    kind = {s["symbol"]: s["underlyingType"] for s in info["symbols"]}
+    table = {}
+    for symbol, days in cover.items():
+        if not days or kind.get(symbol, "COIN") != "COIN":
+            continue
+        name = base_name(symbol[:-4])
+        have = set(days)
+        start, end = dt.date.fromisoformat(days[0]), dt.date.fromisoformat(days[-1])
+        gaps = [str(start + dt.timedelta(i)) for i in range((end - start).days + 1)
+                if str(start + dt.timedelta(i)) not in have]
+        entry = dict(symbol=symbol, first=days[0], last=days[-1], gaps=gaps)
+        table.setdefault(name, []).append(entry)
+    (ROOT / "coins.json").write_text(json.dumps(dict(sorted(table.items())), separators=(",", ":")))
+    print(len(table), "coins;", sum(s not in kind for s in cover), "symbols missing from exchange info")
+
+
+def day_of(ms: int) -> str:
+    return dt.datetime.fromtimestamp(ms / 1000, dt.UTC).strftime("%Y-%m-%d")
+
+
+def live_symbol(table: dict, name: str, ms: int) -> str | None:
+    """Binance symbol trading since at least two days before, with files on every day we need."""
+    need = [day_of(ms + k * DAY) for k in (-2, -1, 0)] + [day_of(ms + 8 * HOUR)]
+    for entry in table.get(name, []):
+        if all(entry["first"] <= d <= entry["last"] and d not in entry["gaps"] for d in need):
+            return entry["symbol"]
+    return None
 
 
 def extract(text: str, names) -> list[str]:

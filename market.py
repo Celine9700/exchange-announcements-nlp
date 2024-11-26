@@ -1,3 +1,11 @@
+"""Download Binance depth and one-minute candles for the days we need, one small array per coin-day.
+
+Each saved array has 1,440 rows (UTC minutes) and these columns:
+  0 mean USD resting within 1% of mid, both sides    1 share of that on the bid side
+  2 number of depth snapshots                        3 open  4 high  5 low  6 close
+  7 traded USD volume
+Missing minutes are NaN (or 0 for the snapshot count).
+"""
 from __future__ import annotations
 
 import hashlib
@@ -6,13 +14,15 @@ import io
 import threading
 import time
 import zipfile
+from pathlib import Path
 
 import numpy as np
 import polars as pl
 
-from store import AGENT
+from store import AGENT, DATA
 
 HOST = "data.binance.vision"
+FOLDER = DATA / "minutes"
 _local = threading.local()
 
 
@@ -68,3 +78,39 @@ def depth_minutes(csv: bytes, day: str) -> np.ndarray:
         rows = table["minute"].to_numpy()
         out[rows] = table.select("total", "share", "n").to_numpy()
     return out
+
+
+def candle_minutes(csv: bytes, day: str) -> np.ndarray:
+    out = np.full((1440, 5), np.nan, np.float32)
+    header = not csv[:1].isdigit()
+    table = pl.read_csv(io.BytesIO(csv), has_header=header, infer_schema_length=0)
+    table = table.select(
+        pl.col(table.columns[0]).cast(pl.Int64), *[pl.col(table.columns[i]).cast(pl.Float64) for i in (1, 2, 3, 4, 7)]).to_numpy()
+    stamp = table[:, 0].copy()
+    if stamp[0] > 1e14:  # microseconds
+        stamp /= 1000
+    start = np.datetime64(day, "ms").astype(np.int64)
+    minute = ((stamp - start) // 60_000).astype(int)
+    good = (minute >= 0) & (minute < 1440)
+    out[minute[good]] = table[good, 1:]
+    return out
+
+
+def path_for(symbol: str, day: str) -> Path:
+    return FOLDER / symbol / f"{day}.npy"
+
+
+def download(job: tuple[str, str]) -> str:
+    symbol, day = job
+    target = path_for(symbol, day)
+    if target.exists():
+        return "kept"
+    depth = checked(f"data/futures/um/daily/bookDepth/{symbol}/{symbol}-bookDepth-{day}.zip")
+    candles = checked(f"data/futures/um/daily/klines/{symbol}/1m/{symbol}-1m-{day}.zip")
+    if depth is None or candles is None:
+        return "missing"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_suffix(".part.npy")
+    np.save(part, np.hstack([depth_minutes(depth, day), candle_minutes(candles, day)]))
+    part.replace(target)
+    return "new"

@@ -4,6 +4,7 @@ from sklearn.linear_model import Ridge
 
 import events as ev
 import features as ft
+import market
 import models
 import study
 
@@ -76,3 +77,22 @@ def test_later_rows_cannot_change_earlier_forecasts(name):
 
 def test_holm_by_hand():
     assert study.holm({"a": .01, "b": .04, "c": .03}) == pytest.approx({"a": .03, "c": .06, "b": .06})
+
+
+def test_depth_file_formats():
+    for one in ("1", "1.00"):
+        csv = (f"timestamp,percentage,depth,notional\n2024-01-02 00:03:08,-{one},5,60.0\n"
+               f"2024-01-02 00:03:08,{one},5,40.0\n2024-01-02 00:03:08,2,9,999\n").encode()
+        a = market.depth_minutes(csv, "2024-01-02")
+        assert a[3, 0] == 100 and a[3, 1] == pytest.approx(.6) and a[:, 2].sum() == 1
+
+
+def test_candles_in_milliseconds_and_microseconds_agree():
+    day = "2024-01-02"
+    start = int(np.datetime64(day, "ms").astype(np.int64))
+    ms = "".join(f"{start + m * 60_000},1,2,0.5,{1 + m},9,0,77,1,1,1,0\n" for m in (0, 5)).encode()
+    us = "".join(f"{(start + m * 60_000) * 1000},1,2,0.5,{1 + m},9,0,77,1,1,1,0\n" for m in (0, 5)).encode()
+    head = b"open_time,open,high,low,close,volume,close_time,quote_volume,count,a,b,ignore\n"
+    a, b, c = (market.candle_minutes(x, day) for x in (ms, us, head + ms))
+    assert np.array_equal(a, b, equal_nan=True) and np.array_equal(a, c, equal_nan=True)
+    assert a[5, 3] == 6 and a[5, 4] == 77 and np.isnan(a[1]).all()

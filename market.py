@@ -11,18 +11,23 @@ from __future__ import annotations
 import hashlib
 import http.client
 import io
+import sys
 import threading
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import polars as pl
 
+import events as ev
 from store import AGENT, DATA
 
 HOST = "data.binance.vision"
 FOLDER = DATA / "minutes"
+BACK, AHEAD = 25 * ev.HOUR, 8 * ev.HOUR
+CONTROL_LAGS = (7, 14)
 _local = threading.local()
 
 
@@ -114,3 +119,55 @@ def download(job: tuple[str, str]) -> str:
     np.save(part, np.hstack([depth_minutes(depth, day), candle_minutes(candles, day)]))
     part.replace(target)
     return "new"
+
+
+def with_controls(events: list[dict]) -> list[dict]:
+    """Study rows: each first mention, plus the same coin and clock time one and two weeks earlier.
+
+    A control is dropped when any announcement names that coin from 24 hours before it to
+    8 hours after it, or when the coin did not trade then.
+    """
+    table = ev.coin_table()
+    named: dict[str, list[int]] = {}
+    for e in events:
+        for coin in e["coins"]:
+            named.setdefault(coin, []).append(e["published"])
+    rows = []
+    for number, row in enumerate(ev.first_mentions(events)):
+        if row["gap"] is None or row["gap"] > 7 * ev.DAY:
+            continue
+        for lag in (0, *CONTROL_LAGS):
+            at = row["published"] - lag * ev.DAY
+            symbol = ev.live_symbol(table, row["coin"], at)
+            if symbol is None or (lag and any(-ev.DAY <= t - at <= AHEAD for t in named[row["coin"]])):
+                continue
+            rows.append({**row, "row": number, "lag": lag, "at": at, "symbol": symbol})
+    return rows
+
+
+def needed(rows: list[dict]) -> list[tuple[str, str]]:
+    jobs = set()
+    for r in rows:
+        for t in range(r["at"] - BACK, r["at"] + AHEAD + 1, ev.HOUR):
+            for symbol in (r["symbol"], "BTCUSDT", "ETHUSDT"):
+                jobs.add((symbol, ev.day_of(t)))
+    return sorted(jobs, key=lambda j: (j[1], j[0]))
+
+
+def main() -> None:
+    rows = with_controls(ev.load())
+    jobs = needed(rows)
+    print(len(rows), "rows,", len(jobs), "coin-days", flush=True)
+    counts: dict[str, int] = {}
+    with ThreadPoolExecutor(int(sys.argv[1]) if len(sys.argv) > 1 else 10) as pool:
+        for i, (job, result) in enumerate(zip(jobs, pool.map(download, jobs)), 1):
+            counts[result] = counts.get(result, 0) + 1
+            if result == "missing":
+                print("missing", *job, flush=True)
+            if i % 1000 == 0:
+                print(i, counts, flush=True)
+    print("done", counts)
+
+
+if __name__ == "__main__":
+    main()

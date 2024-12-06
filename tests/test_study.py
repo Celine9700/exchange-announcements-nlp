@@ -96,3 +96,40 @@ def test_candles_in_milliseconds_and_microseconds_agree():
     a, b, c = (market.candle_minutes(x, day) for x in (ms, us, head + ms))
     assert np.array_equal(a, b, equal_nan=True) and np.array_equal(a, c, equal_nan=True)
     assert a[5, 3] == 6 and a[5, 4] == 77 and np.isnan(a[1]).all()
+
+
+DAY0 = 19_800  # days since 1970
+
+
+@pytest.fixture
+def archive(tmp_path, monkeypatch):
+    """Made-up minute files for one coin, BTC and ETH, used only to test the plumbing."""
+    monkeypatch.setattr(market, "FOLDER", tmp_path)
+    rng = np.random.default_rng(0)
+    for symbol in ("AUSDT", *ft.MARKET_COINS):
+        for k in range(4):
+            price = 100 * np.exp(np.cumsum(rng.normal(0, 1e-3, 1440)))
+            block = np.column_stack([rng.lognormal(12, .1, 1440), np.full(1440, .5), np.full(1440, 2),
+                                     price, price, price, price, rng.lognormal(8, 1, 1440)]).astype(np.float32)
+            path = market.path_for(symbol, ev.day_of((DAY0 + k) * ev.DAY))
+            path.parent.mkdir(exist_ok=True)
+            np.save(path, block)
+    ft.day_array.cache_clear()
+    yield tmp_path
+    ft.day_array.cache_clear()
+
+
+def test_changing_the_future_moves_outcomes_but_not_inputs(archive):
+    at = (DAY0 + 2) * ev.DAY + 10 * ev.HOUR + 12_345
+    x, state = ft.inputs("AUSDT", at, 60)
+    y = ft.outcomes("AUSDT", state)
+    assert state["d"] * 60_000 >= at + 60_000 and (state["d"] - 1) * 60_000 < at + 60_000
+    for symbol in ("AUSDT", *ft.MARKET_COINS):
+        path = market.path_for(symbol, ev.day_of(at))
+        block = np.load(path)
+        block[state["d"] % 1440:] *= 3
+        np.save(path, block)
+    ft.day_array.cache_clear()
+    x2, state2 = ft.inputs("AUSDT", at, 60)
+    assert np.array_equal(x, x2) and state == state2
+    assert not np.allclose(y, ft.outcomes("AUSDT", state2))

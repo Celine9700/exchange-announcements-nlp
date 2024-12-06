@@ -101,6 +101,24 @@ def inputs(symbol: str, at: int, delay_s: int) -> tuple[np.ndarray, dict] | None
     return x, dict(d=d, before=[c["before"], *(p["before"] for p in m)], last=[b[-1, 6] for b in blocks])
 
 
+def outcomes(symbol: str, state: dict) -> np.ndarray | None:
+    """Depth, volatility, volume, absolute return and return over the next hour.
+
+    Depth and return are measured against the average of BTC and ETH. Returns are in bp.
+    """
+    out = []
+    for s, before, last in zip((symbol, *MARKET_COINS), state["before"], state["last"]):
+        block = minutes(s, state["d"], state["d"] + 60)
+        if block is None:
+            return None
+        out.append(future(block, before, last))
+    c, b, e = out
+    ret = 1e4 * (c["ret"] - (b["ret"] + e["ret"]) / 2)
+    return np.array([c["depth"] - (b["depth"] + e["depth"]) / 2, c["volatility"], c["volume"], abs(ret), ret])
+
+
+# ---------------------------------------------------------------- text
+
 COIN_WORD = "acoin"
 KEYWORDS = {
     "postpone": r"postpon|delay|on hold", "done": r"complet|resum|successful|resolved|has listed",

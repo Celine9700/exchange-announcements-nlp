@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from functools import lru_cache
 
 import numpy as np
 
 import events as ev
-
+from market import path_for
 
 MINUTE = 60_000
 MARKET_COINS = ("BTCUSDT", "ETHUSDT")
@@ -16,6 +17,26 @@ MARKET_NAMES = ["depth_hour_vs_day", "depth_10m_vs_hour", "depth_change_yesterda
                 "log_volume_day", "return_hour", "abs_return_hour", "abs_return_5m", "return_day", "bid_share",
                 "market_return_hour", "market_log_vol_hour", "hour_sin", "hour_cos", "weekend"]
 TARGETS = ["depth", "volatility", "volume", "abs_return", "return"]
+
+
+@lru_cache(maxsize=64)
+def day_array(symbol: str, day: str):
+    path = path_for(symbol, day)
+    return np.load(path) if path.exists() else None
+
+
+def minutes(symbol: str, start: int, stop: int) -> np.ndarray | None:
+    """Rows for absolute UTC minutes start..stop-1, or None if a day file is missing."""
+    parts, at = [], start
+    while at < stop:
+        array = day_array(symbol, ev.day_of(at * MINUTE))
+        if array is None:
+            return None
+        first = at % 1440
+        take = min(1440 - first, stop - at)
+        parts.append(array[first:first + take])
+        at += take
+    return np.concatenate(parts).astype(np.float64)
 
 
 def decision_minute(at: int, delay_s: int) -> int:
@@ -60,6 +81,43 @@ def future(block: np.ndarray, before: float, last: float) -> dict:
     return dict(depth=mean_log(block[:, 0], NEED) - before, volatility=log_vol(close, NEED),
                 volume=float(np.log(np.nansum(block[:, 7]) + 1)), ret=float(np.log(block[-1, 6] / last)))
 
+
+def inputs(symbol: str, at: int, delay_s: int) -> tuple[np.ndarray, dict] | None:
+    """The market inputs. Reads nothing at or after the decision minute."""
+    d = decision_minute(at, delay_s)
+    blocks = [minutes(s, d - 1500, d) for s in (symbol, *MARKET_COINS)]
+    if any(b is None for b in blocks):
+        return None
+    c, *m = [past(b) for b in blocks]
+
+    def avg(k: str) -> float:
+        return float(np.mean([x[k] for x in m]))
+
+    when = dt.datetime.fromtimestamp(d * 60, dt.UTC)
+    angle = 2 * np.pi * (when.hour + when.minute / 60) / 24
+    x = np.array([c["before"] - c["day"], c["ten"], c["yesterday"], avg("before") - avg("day"), avg("yesterday"),
+                  c["day"], c["vol1"], c["vol24"], c["volume1"], c["volume24"], c["r1"], abs(c["r1"]), abs(c["r5"]),
+                  c["r24"], c["share"], avg("r1"), avg("vol1"), np.sin(angle), np.cos(angle), when.weekday() >= 5])
+    return x, dict(d=d, before=[c["before"], *(p["before"] for p in m)], last=[b[-1, 6] for b in blocks])
+
+
+def outcomes(symbol: str, state: dict) -> np.ndarray | None:
+    """Depth, volatility, volume, absolute return and return over the next hour.
+
+    Depth and return are measured against the average of BTC and ETH. Returns are in bp.
+    """
+    out = []
+    for s, before, last in zip((symbol, *MARKET_COINS), state["before"], state["last"]):
+        block = minutes(s, state["d"], state["d"] + 60)
+        if block is None:
+            return None
+        out.append(future(block, before, last))
+    c, b, e = out
+    ret = 1e4 * (c["ret"] - (b["ret"] + e["ret"]) / 2)
+    return np.array([c["depth"] - (b["depth"] + e["depth"]) / 2, c["volatility"], c["volume"], abs(ret), ret])
+
+
+# ---------------------------------------------------------------- text
 
 COIN_WORD = "acoin"
 KEYWORDS = {

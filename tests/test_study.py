@@ -133,3 +133,14 @@ def test_changing_the_future_moves_outcomes_but_not_inputs(archive):
     x2, state2 = ft.inputs("AUSDT", at, 60)
     assert np.array_equal(x, x2) and state == state2
     assert not np.allclose(y, ft.outcomes("AUSDT", state2))
+
+
+def test_groups_never_cross_the_test_line():
+    dev_end, test_end = 40 * ev.DAY, 80 * ev.DAY
+
+    def row(group, at, lag=0):
+        return dict(group=group, published=at, lag=lag, at=at - lag * ev.DAY)
+    rows = [row(1, dev_end - ev.DAY), row(2, dev_end - ev.HOUR), row(3, dev_end - 30 * ev.HOUR),
+            row(3, dev_end + ev.HOUR), row(4, dev_end), row(4, dev_end, 7), row(5, test_end)]
+    got = {(r["group"], r["period"]) for r in study.assign_periods(rows, dev_end, test_end)}
+    assert got == {(1, "dev"), (4, "test")}

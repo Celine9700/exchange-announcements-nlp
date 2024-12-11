@@ -6,6 +6,31 @@ import events as ev
 import models
 
 
+TAIL = 2 * ev.HOUR  # outcome hour plus the longest delay, rounded up
+
+
+def assign_periods(rows: list[dict], dev_end: int, test_end: int) -> list[dict]:
+    """Label each group dev or test by its first event, and drop groups that cross the line."""
+    spans: dict[int, list[int]] = {}
+    for r in rows:
+        if r["lag"] == 0:
+            spans.setdefault(r["group"], []).append(r["published"])
+    kept = []
+    for r in rows:
+        times = spans.get(r["group"])
+        if not times:
+            continue
+        first, last = min(times), max(times)
+        if last + TAIL < dev_end:
+            period = "dev"
+        elif first >= dev_end and last + TAIL < test_end:
+            period = "test"
+        else:
+            continue
+        kept.append({**r, "period": period, "group_start": first, "group_end": last + TAIL})
+    return kept
+
+
 def weights(d: dict) -> np.ndarray:
     """Each group counts once however many coins it names, and its controls count once in all."""
     out = np.zeros(len(d["group"]))

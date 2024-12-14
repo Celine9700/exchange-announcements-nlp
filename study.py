@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 import events as ev
+import features as ft
 import models
 
 
@@ -29,6 +30,33 @@ def assign_periods(rows: list[dict], dev_end: int, test_end: int) -> list[dict]:
             continue
         kept.append({**r, "period": period, "group_start": first, "group_end": last + TAIL})
     return kept
+
+
+def build(rows: list[dict], delay_s: int) -> dict:
+    """Turn study rows into arrays. Rows without enough market data are counted and left out."""
+    names = ev.coin_table()
+    keep, market, target, lost = [], [], [], 0
+    for r in sorted(rows, key=lambda r: (r["at"], r["symbol"])):
+        got = ft.inputs(r["symbol"], r["at"], delay_s)
+        y = ft.outcomes(r["symbol"], got[1]) if got else None
+        if y is None or not (np.isfinite(got[0]).all() and np.isfinite(y).all()):
+            lost += 1
+            continue
+        keep.append(r)
+        market.append(got[0])
+        target.append(y)
+    raw = [r["title"] + " . " + r["description"] for r in keep]
+    text = [ft.mask(t, names) for t in raw]
+    d = dict(rows=keep, lost=lost, market=np.array(market), target=np.array(target), text=np.array(text, object),
+             event=np.array([r["lag"] == 0 for r in keep]), type=np.array([r["type"] for r in keep]),
+             source=np.array([r["source"] for r in keep]), n_coins=np.array([r["n_coins"] for r in keep]),
+             group=np.array([r["group"] for r in keep]), start=np.array([r["group_start"] for r in keep]),
+             end=np.array([r["group_end"] for r in keep]), clear=np.array([r["gap"] <= ev.HOUR for r in keep]),
+             lag=np.array([r["lag"] for r in keep]),
+             keywords=np.array([ft.keyword_row(t, r["published"]) for t, r in zip(raw, keep)]))
+    d["embedding"] = None
+    d["weight"] = weights(d)
+    return d
 
 
 def weights(d: dict) -> np.ndarray:

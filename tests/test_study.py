@@ -144,3 +144,13 @@ def test_groups_never_cross_the_test_line():
             row(3, dev_end + ev.HOUR), row(4, dev_end), row(4, dev_end, 7), row(5, test_end)]
     got = {(r["group"], r["period"]) for r in study.assign_periods(rows, dev_end, test_end)}
     assert got == {(1, "dev"), (4, "test")}
+
+
+def test_shuffle_keeps_kind_and_never_mixes_periods():
+    d = toy()
+    dev_end = 40 * ev.DAY
+    d["start"] = np.where(d["group"] < 40, dev_end - ev.DAY, dev_end + ev.DAY)
+    d["rows"] = [dict(source="s", id=str(g)) for g in d["group"]]
+    d["text"] = np.array([f"{t} {s}" for t, s in zip(d["type"], d["start"])], object)
+    s = study.shuffled(d, 1, np.ones(len(d["group"]), bool), dev_end)
+    assert (s["text"] == d["text"]).all() and not np.array_equal(s["embedding"], d["embedding"])

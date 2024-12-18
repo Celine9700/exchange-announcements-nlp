@@ -125,6 +125,29 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
     return out
 
 
+def shuffled(d: dict, seed: int, only: np.ndarray, dev_end: int) -> dict:
+    """Give each announcement the words of another one of the same type in the same period half."""
+    rng = np.random.default_rng(seed)
+    order = np.arange(len(d["event"]))
+    late = d["start"] >= dev_end
+    first = {}
+    for i in np.flatnonzero(d["event"] & only):
+        first.setdefault((d["rows"][i]["source"], d["rows"][i]["id"]), i)
+    source = {}
+    for t in ev.TYPES:
+        for half in (False, True):
+            keys = [k for k, i in first.items() if d["type"][i] == t and late[i] == half]
+            for k, j in zip(keys, rng.permutation(len(keys))):
+                source[k] = first[keys[j]]
+    for i in np.flatnonzero(d["event"] & only):
+        order[i] = source[(d["rows"][i]["source"], d["rows"][i]["id"])]
+    out = dict(d)
+    for k in ("text", "keywords", "embedding"):
+        if d[k] is not None:
+            out[k] = d[k][order]
+    return out
+
+
 def shifted(d: dict) -> dict:
     """Pretend each announcement came a week earlier: the week-before control plays the event."""
     out = dict(d, event=d["lag"] == 7)

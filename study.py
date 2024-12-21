@@ -173,3 +173,51 @@ def event_study(d: dict, use: np.ndarray, column: int = 0) -> dict:
             q = np.quantile(boot(m[:, None], day)[:, 0], [0.025, 0.975])
             out[t] = dict(mean=float(m.mean()), interval=[float(v) for v in q], groups=len(m), rows=int(mask.sum()))
     return out
+
+
+def depth_path(d: dict, use: np.ndarray, start: int = -120, stop: int = 360, step: int = 10) -> dict:
+    """Log depth around the notice minus the same path in control hours, in ten-minute steps.
+
+    Each path is measured from its own average in the hour before, and against BTC and ETH.
+    """
+    def path(r: dict) -> np.ndarray | None:
+        d0 = ft.decision_minute(r["at"], 0)
+        lines = []
+        for s in (r["symbol"], *ft.MARKET_COINS):
+            block = ft.minutes(s, d0 + start, d0 + stop)
+            if block is None:
+                return None
+            x = np.where(block[:, 0] > 0, block[:, 0], np.nan)
+            x = np.log(x)
+            hour = x[-start - 60:-start]
+            if np.isfinite(hour).sum() < ft.NEED:
+                return None
+            bins = x.reshape(-1, step)
+            good = np.isfinite(bins).sum(1) >= step // 2
+            mean = np.where(good, np.nansum(bins, 1) / np.maximum(np.isfinite(bins).sum(1), 1), np.nan)
+            lines.append(mean - np.nanmean(hour))
+        return lines[0] - (lines[1] + lines[2]) / 2
+
+    controls: dict[int, list] = {}
+    events = []
+    wanted = {d["rows"][i]["row"] for i in np.flatnonzero(use)}
+    for r in d["rows"]:
+        if r["row"] in wanted:
+            line = path(r)
+            if line is not None:
+                (events.append((r, line)) if r["lag"] == 0 else controls.setdefault(r["row"], []).append(line))
+    out = {"minutes": list(range(start + step // 2, stop, step))}
+    for t in ["all", *ev.TYPES]:
+        lines = [(r, line - np.nanmean(controls[r["row"]], axis=0)) for r, line in events
+                 if r["row"] in controls and t in ("all", r["type"])]
+        lines = [(r, x) for r, x in lines if np.isfinite(x).all()]
+        if len(lines) < 8:
+            continue
+        g, back = np.unique([r["group"] for r, _ in lines], return_inverse=True)
+        mean = np.stack([np.bincount(back, c) / np.bincount(back) for c in np.array([x for _, x in lines]).T], 1)
+        day = np.zeros(len(g), int)
+        day[back] = [r["group_start"] // ev.DAY for r, _ in lines]
+        q = np.quantile(boot(mean, day, 4000), [0.025, 0.975], axis=0)
+        out[t] = dict(groups=len(g), mean=[float(v) for v in mean.mean(0)], low=[float(v) for v in q[0]],
+                      high=[float(v) for v in q[1]])
+    return out

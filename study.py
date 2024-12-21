@@ -3,7 +3,60 @@ from __future__ import annotations
 import numpy as np
 
 import events as ev
+import features as ft
 import models
+
+
+TAIL = 2 * ev.HOUR  # outcome hour plus the longest delay, rounded up
+
+
+def assign_periods(rows: list[dict], dev_end: int, test_end: int) -> list[dict]:
+    """Label each group dev or test by its first event, and drop groups that cross the line."""
+    spans: dict[int, list[int]] = {}
+    for r in rows:
+        if r["lag"] == 0:
+            spans.setdefault(r["group"], []).append(r["published"])
+    kept = []
+    for r in rows:
+        times = spans.get(r["group"])
+        if not times:
+            continue
+        first, last = min(times), max(times)
+        if last + TAIL < dev_end:
+            period = "dev"
+        elif first >= dev_end and last + TAIL < test_end:
+            period = "test"
+        else:
+            continue
+        kept.append({**r, "period": period, "group_start": first, "group_end": last + TAIL})
+    return kept
+
+
+def build(rows: list[dict], delay_s: int) -> dict:
+    """Turn study rows into arrays. Rows without enough market data are counted and left out."""
+    names = ev.coin_table()
+    keep, market, target, lost = [], [], [], 0
+    for r in sorted(rows, key=lambda r: (r["at"], r["symbol"])):
+        got = ft.inputs(r["symbol"], r["at"], delay_s)
+        y = ft.outcomes(r["symbol"], got[1]) if got else None
+        if y is None or not (np.isfinite(got[0]).all() and np.isfinite(y).all()):
+            lost += 1
+            continue
+        keep.append(r)
+        market.append(got[0])
+        target.append(y)
+    raw = [r["title"] + " . " + r["description"] for r in keep]
+    text = [ft.mask(t, names) for t in raw]
+    d = dict(rows=keep, lost=lost, market=np.array(market), target=np.array(target), text=np.array(text, object),
+             event=np.array([r["lag"] == 0 for r in keep]), type=np.array([r["type"] for r in keep]),
+             source=np.array([r["source"] for r in keep]), n_coins=np.array([r["n_coins"] for r in keep]),
+             group=np.array([r["group"] for r in keep]), start=np.array([r["group_start"] for r in keep]),
+             end=np.array([r["group_end"] for r in keep]), clear=np.array([r["gap"] <= ev.HOUR for r in keep]),
+             lag=np.array([r["lag"] for r in keep]),
+             keywords=np.array([ft.keyword_row(t, r["published"]) for t, r in zip(raw, keep)]))
+    d["embedding"] = None
+    d["weight"] = weights(d)
+    return d
 
 
 def weights(d: dict) -> np.ndarray:
@@ -72,6 +125,29 @@ def holm(ps: dict[str, float]) -> dict[str, float]:
     return out
 
 
+def shuffled(d: dict, seed: int, only: np.ndarray, dev_end: int) -> dict:
+    """Give each announcement the words of another one of the same type in the same period half."""
+    rng = np.random.default_rng(seed)
+    order = np.arange(len(d["event"]))
+    late = d["start"] >= dev_end
+    first = {}
+    for i in np.flatnonzero(d["event"] & only):
+        first.setdefault((d["rows"][i]["source"], d["rows"][i]["id"]), i)
+    source = {}
+    for t in ev.TYPES:
+        for half in (False, True):
+            keys = [k for k, i in first.items() if d["type"][i] == t and late[i] == half]
+            for k, j in zip(keys, rng.permutation(len(keys))):
+                source[k] = first[keys[j]]
+    for i in np.flatnonzero(d["event"] & only):
+        order[i] = source[(d["rows"][i]["source"], d["rows"][i]["id"])]
+    out = dict(d)
+    for k in ("text", "keywords", "embedding"):
+        if d[k] is not None:
+            out[k] = d[k][order]
+    return out
+
+
 def shifted(d: dict) -> dict:
     """Pretend each announcement came a week earlier: the week-before control plays the event."""
     out = dict(d, event=d["lag"] == 7)
@@ -96,4 +172,52 @@ def event_study(d: dict, use: np.ndarray, column: int = 0) -> dict:
             m, day = group_means(d, diff, mask)
             q = np.quantile(boot(m[:, None], day)[:, 0], [0.025, 0.975])
             out[t] = dict(mean=float(m.mean()), interval=[float(v) for v in q], groups=len(m), rows=int(mask.sum()))
+    return out
+
+
+def depth_path(d: dict, use: np.ndarray, start: int = -120, stop: int = 360, step: int = 10) -> dict:
+    """Log depth around the notice minus the same path in control hours, in ten-minute steps.
+
+    Each path is measured from its own average in the hour before, and against BTC and ETH.
+    """
+    def path(r: dict) -> np.ndarray | None:
+        d0 = ft.decision_minute(r["at"], 0)
+        lines = []
+        for s in (r["symbol"], *ft.MARKET_COINS):
+            block = ft.minutes(s, d0 + start, d0 + stop)
+            if block is None:
+                return None
+            x = np.where(block[:, 0] > 0, block[:, 0], np.nan)
+            x = np.log(x)
+            hour = x[-start - 60:-start]
+            if np.isfinite(hour).sum() < ft.NEED:
+                return None
+            bins = x.reshape(-1, step)
+            good = np.isfinite(bins).sum(1) >= step // 2
+            mean = np.where(good, np.nansum(bins, 1) / np.maximum(np.isfinite(bins).sum(1), 1), np.nan)
+            lines.append(mean - np.nanmean(hour))
+        return lines[0] - (lines[1] + lines[2]) / 2
+
+    controls: dict[int, list] = {}
+    events = []
+    wanted = {d["rows"][i]["row"] for i in np.flatnonzero(use)}
+    for r in d["rows"]:
+        if r["row"] in wanted:
+            line = path(r)
+            if line is not None:
+                (events.append((r, line)) if r["lag"] == 0 else controls.setdefault(r["row"], []).append(line))
+    out = {"minutes": list(range(start + step // 2, stop, step))}
+    for t in ["all", *ev.TYPES]:
+        lines = [(r, line - np.nanmean(controls[r["row"]], axis=0)) for r, line in events
+                 if r["row"] in controls and t in ("all", r["type"])]
+        lines = [(r, x) for r, x in lines if np.isfinite(x).all()]
+        if len(lines) < 8:
+            continue
+        g, back = np.unique([r["group"] for r, _ in lines], return_inverse=True)
+        mean = np.stack([np.bincount(back, c) / np.bincount(back) for c in np.array([x for _, x in lines]).T], 1)
+        day = np.zeros(len(g), int)
+        day[back] = [r["group_start"] // ev.DAY for r, _ in lines]
+        q = np.quantile(boot(mean, day, 4000), [0.025, 0.975], axis=0)
+        out[t] = dict(groups=len(g), mean=[float(v) for v in mean.mean(0)], low=[float(v) for v in q[0]],
+                      high=[float(v) for v in q[1]])
     return out

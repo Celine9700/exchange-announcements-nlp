@@ -1,0 +1,3554 @@
+[
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rates-for-several-assets",
+"sha256": "680f648c476b24927866f869ced16d1ea99b957b1ff5e22ea291b2ba33cb5b37",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-nesusd-expiry-perps-x-perp",
+"sha256": "cb8cef5c89db4d97996762dff5d96977519a95165d81e3957c5abc2a63450853",
+"coins": [
+"NES"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-perpetual-swaps-and-futures-2023-10-27",
+"sha256": "7f4ae769f7065ac37d76d52ef965d89edf8ce0434c57045b146c57f99d2dcb26",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rates-for-beth-2024-02-06",
+"sha256": "3a5f4bd142946cfd97921d2d86776eb1f3efcb8c59486a04f1832a8c55f7eedc",
+"coins": [
+"BETH"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-margin-trading-pairs-and-perpetual-swaps",
+"sha256": "efe1c45937f58f400dabfb86a1ed9ef3697d02b9d921f32c40d80814fdb98a0b",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-okb-crypto",
+"sha256": "2292a75e21868f5b202b08d6f85872aaffa6d7a6ad2358d30107a3dfc54c7888",
+"coins": [
+"OKB"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-xec-ort-and-mv-blt6c28dcdf456adce9",
+"sha256": "bfeb11a0b067f48c0ed68c25fb2fc13b4f9fef89d0f44242242061666a0973ea",
+"coins": [
+"XEC",
+"ORT",
+"MV"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-townsusdt-perpetual-contract--art2afa530da818",
+"sha256": "992948ff0c72719c993b602d677b64d89f7866c5b4f601e8717b261c10005fef",
+"coins": [
+"TOWNS"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-spot-trading-pairs-11-6",
+"sha256": "0bf31a3eef72d9b8dc33ac643e64ba69e5ac436e240da6a9a2681c0e6fe69ac1",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-for-perpetual-futures-20260413",
+"sha256": "697fd5feef89f46bdcb2eee4f63e5eeba0cc9b526052b1c8ab8f7de89e73ea3e",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-usdg-global-dollar-for-spot-trading",
+"sha256": "336f880bb8a3abb186dc41cd233e772706d140f57fecff048aab5ab75b9b460f",
+"coins": [
+"USDG"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-scr-scroll-for-spot-trading",
+"sha256": "666dcecad859a00fdbf50527af6356c863b71d3d5bb54a2d5acd64280e2d6aff",
+"coins": [
+"SCR"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-urousdt-perpetual-contract-blt788ea4ad6db833ae",
+"sha256": "cd4755c9d4c99286bb736a57dfcd335027b729557257e7be0146597865364356",
+"coins": [
+"URO"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-zircuit-zrc-network-upgrade-bltb0da2f22b713e2d5",
+"sha256": "8d88655879242695599f2b957213c45d00171b4a1fca55d2183f549cfe37d939",
+"coins": [
+"ZRC"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-components-of-several-indexes-2023-06-21",
+"sha256": "72e311c79c6323a452c7226f0c2558c93a20fc692e8e7f8926927ba491c76652",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-morphousdt-perpetual-contract-with-up-to-25x-leverage-blt2c4570f39421b627",
+"sha256": "0567acd4b455227d1b701883170ab6b903ed64a1abae6aa5e7b3244c5bd31d61",
+"coins": [
+"MORPHO"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-fitfiusdt-perpetual-contract-blt6c9669e38d85ebb5",
+"sha256": "e130b8c7231dbc2608ca533ad811cfbfaf676774043ec399fba2160a2dd58b4b",
+"coins": [
+"FITFI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-zetachain-zeta-v29-1-2-network-upgrade-bltb8b67745c3d277a6",
+"sha256": "b3b9b22cb343a1f3d40f086f976982ad64b05e3c0bc23920588279806d69379c",
+"coins": [
+"ZETA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-degen-slerf-for-spot-trading",
+"sha256": "de2c8c5665560c96b0fb459427d0dbdcda340ff106d7c4e39cc971fd9a78d97b",
+"coins": [
+"DEGEN",
+"SLERF"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-xagusd-clusd-and-bzusd-expiry-perpetuals-x-perp",
+"sha256": "625214734103bd284e280dc5c70e4f34bd8bc1b07a8f4d91d83a85e2e1ab1f72",
+"coins": [
+"XAG",
+"CL",
+"BZ"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-flow-flow-network-upgrade-aug-07-2025--blt3ac5e10b5b7fdec8",
+"sha256": "4ae210a5c8b832433666939e5e424353545f89b040a58b4a866405a21003b24a",
+"coins": [
+"FLOW"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-ub-crypto",
+"sha256": "9aadf2b886c1afabcafab5acc69158b00e17f5e5bf2a28845581d92dd2c0b291",
+"coins": [
+"UB"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-blurusdt-fartcoinusdt-jul-8-2026--blt22544b85ab5016cf",
+"sha256": "0316a8d5002f13fdb68bf16de8445e70d4502a33262d58ab4b4a82e6a2eb4b8c",
+"coins": [
+"BLUR",
+"FARTCOIN"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rates-for-several-assets-2024-01-29",
+"sha256": "680f648c476b24927866f869ced16d1ea99b957b1ff5e22ea291b2ba33cb5b37",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-optimism-and-arbitrum-mainnet-upgrade",
+"sha256": "7b3fde120186abc201549b6415da8f8798233945f43261b55a0ae176fb0dfe00",
+"coins": [
+"OP",
+"ARB"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-slxusd-expiry-perp-x-perp",
+"sha256": "b74eb7d0c2653bc978292417d51a7a0e4946f6ec2898098c0728fee37b36d56f",
+"coins": [
+"SLX"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-klay-crypto-migration",
+"sha256": "07424a67486d6c4393f3b238d259541755e80b699374658cc1e8f32b71cfcd1f",
+"coins": [
+"KLAY"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-mblusdt-perpetual-contract-blt947319d6ec1ea8e0",
+"sha256": "185cbac8953f396fa6828b8cca885bf1127398f6d3e8941fe17001501fe3d258",
+"coins": [
+"MBL"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-unified-tokenized-stocks-xminimax-xzhongji-and-more-for-spot-trading",
+"sha256": "0b3451cf13ec3f9cf6436bb150c61009ddc40b9a74a0d2fb40edb1390c14ae23",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-plasma-xpl-on-spot-blt38abffed6e34ad6d",
+"sha256": "755f61231715ea33a5cff73dd77ebe9e33c058655484d01d36b372ba654036a8",
+"coins": [
+"XPL"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-atomusd-x-perp",
+"sha256": "57a683bdc8da1ec2094830fdc6bc2635f4f8f9b05db460890c9a94d7346a8067",
+"coins": [
+"ATOM"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-polygon-pol-network-upgrade-july-10-2025--bltd0b0b7cac1be1552",
+"sha256": "07d9dc4c411d7c275010ba5c8f46b6d009cf2b64385364c9430a50372378eb98",
+"coins": [
+"POL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-nibiru-nibi-v2-5-0-network-upgrade-blt036502af1a1caf09",
+"sha256": "db0aa000afbeb5c17a4f99f803b08a9948a220db6b7ba3481b32f705b00af830",
+"coins": [
+"NIBI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-dydx-dydx-v7-0-1-network-upgrade-blt6a13668e8dd2a158",
+"sha256": "5e300e071f561c6638227eea2af86e0162392f9c8fc736e1f6ed32535a2d5318",
+"coins": [
+"DYDX"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-xionusdt-perpetual-contract-bltfb9fa5fb0f7c5c3f",
+"sha256": "4bc90cc622e099c730cbd128d6dfd5313ea1d058c780a22b4b1ffb50044bb2a5",
+"coins": [
+"XION"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-bmtusdt-perpetual-contract-in-innovation-zone-with-up-to-20x-leverage-blt9a0c91cc12229e57",
+"sha256": "0c5144bbcb6f15cdd985bd09ebada28872ec63185121d20fb2de552a97f9bdc1",
+"coins": [
+"BMT"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pi-pi-network-for-spot-trading",
+"sha256": "e23f633a936b31d9472917b7895e7cdea92b40d681d053bf1db9e28e1fc14dd2",
+"coins": [
+"PI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-coredao-core-v1-0-17-network-upgrade-blt0682e3d79312e467",
+"sha256": "dc51f0819b6ed9edd72bb454f03be329a29fb88ad7f488cd061074372569ed58",
+"coins": [
+"CORE"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-perpetual-swaps-2023-04-17",
+"sha256": "670617cdd0bb14f3ee35e373fdbfcd8c0dc513ce2eb2fa6c3b2bfcd2d3bc29f0",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-puff-usdt-grab-a-share-of-the-6-000-000-puff-prize-pool--blta40356ac229e54b3",
+"sha256": "dfff9dff15e5f15c8d034897c8fd3889afe1eff4c310085feeee065fc97b9a9d",
+"coins": [
+"PUFF"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-launches-offline-mode",
+"sha256": "8d61c05d6d45875ca9164985d27b5600e01b2f981f2a8372a90c627c2ba386a1",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-scr-crypto",
+"sha256": "11b858422be35d625fd9f6f4ee89bb1d019f2a860ceb3e31f3f2daee8ac09984",
+"coins": [
+"SCR"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "discontinuation-of-ip-as-collateral-and-lending-asset-blt76d4ac187fae6a3d",
+"sha256": "fbeabd9403eca57b0c92c91091026546df4ab689b7e0a815fdfff6247404f548",
+"coins": [
+"IP"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-xr-goal-kp3r-lbr-lamb-bzz-and-gpt-spot-trading-pairs",
+"sha256": "2115300aea3bcf845598a04e51c0276a82eb04d85ed6eeddb176d5413123a117",
+"coins": [
+"XR",
+"GOAL",
+"KP3R",
+"LBR",
+"LAMB",
+"BZZ",
+"GPT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-axtiusdt-perpetual-contract-with-up-to-10x-leverage-bltf3034b08f389b777",
+"sha256": "5683743885588bd9e46a6400631d1a1ec698bbaf422ce7b84b68788d8d749f2c",
+"coins": [
+"AXTI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-postpone-adjusting-minimum-order-quantities-for-several-futures-2024-03-28",
+"sha256": "07615454e2ab92ae1b368979266b0ed4c7ef4b95ccf6f1d2969a4132baba4636",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-l3usdt-perpetual-contract-with-up-to-12-5x-leverage-bltc7355efa066b0835",
+"sha256": "5c71ee9230617b16e05460603552646d00a64e91ff9e685f0b17d63182e54b76",
+"coins": [
+"L3"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-perpetual-futures-for-piggyusdt",
+"sha256": "f1d6c4308a222a4e8a081b8190e9b3218cd5249d3de62240ffc4feac2fce3508",
+"coins": [
+"PIGGY"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-delist-12-trading-pair-s-on-nov-16-2026--artcfc6f4821c48",
+"sha256": "65c83b78a9c359e019c22a08d09fabaa036214086501d91364dd83fbab48687e",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-zk-token-migration",
+"sha256": "451bbdc1e26447e6bd3d0c427d564aa5e103be21183d5049f12fb4fdc422ca27",
+"coins": [
+"ZK"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-viction-vic-v2-5-0-network-upgrade-bltb118eff5b025dd7d",
+"sha256": "745a515f4a415e899a79a243b30ca39ab1799e61fe0448217792522debf30a40",
+"coins": [
+"VIC"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-funding-rate-interval-for-treeusdt-perpetual-futures",
+"sha256": "9d40247444ddd081a0ba69105a9eec0e3030c7771a5b45f7beafdcae6a527c37",
+"coins": [
+"TREE"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-pha-crypto-migration",
+"sha256": "d526ffaba3cd85762ebc17ec21fdf10231bd1cf75745941721e966f766c5ec36",
+"coins": [
+"PHA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-goatusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-bltfa3d24018682532d",
+"sha256": "666529c960ebae5a5ea43c79a387cc974048b650bbb451afa44f91a830f15b80",
+"coins": [
+"GOAT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-usdt-perpetual-contract-blt6ead7ecc0a55c4ed",
+"sha256": "19ca239ac01c000e99df56e71f8eb1eccbb59cb62cd333c7a5f949aacf7d5520",
+"coins": [
+"BROCCOLI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-july-5-july-26-and-august-30-dates-for-crypto-margined-eth",
+"sha256": "154b8acd1edcaf54ef46850f71989089355791a5e40246b293716034d58d04c9",
+"coins": [
+"ETH"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-thorchain-rune-v3-6-0-network-upgrade-blt3e5cc2ca92566bd5",
+"sha256": "ddfd8e3c3ca8812e5bc460acbc4f04651aec464b1d8020e404b9a1cc9b2f03fb",
+"coins": [
+"RUNE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-crmusdt-perpetual-contract-with-up-to-20x-leverage--artb4d3b7dd9ec5",
+"sha256": "e2719af5c959d5737c9550d3bdb1c4191bb6f92ca759508356dd7339c951ae77",
+"coins": [
+"CRM"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-orderusdt-perpetual-contract-with-up-to-12-5x-leverage-bltba393f365571850b",
+"sha256": "5435e3c3bd282dc45b4afc590c1297df84ba75de6b8db2513254c4095c311f12",
+"coins": [
+"ORDER"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-aspusdt-perpetual-contract-with-up-to-25x-leverage-blta2eaddbbfbbbbca6",
+"sha256": "419fd4a61ae726f30ce5e8025e3332795c06bdc02ae1fb702c1ca26fb9dc85d1",
+"coins": [
+"ASP"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-spot-trading-pairs-20-10",
+"sha256": "0bf31a3eef72d9b8dc33ac643e64ba69e5ac436e240da6a9a2681c0e6fe69ac1",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-jailstoolusdt-perpetual-contract-in-innovation-zone-with-up-to-20x-leverage-blt2c4ab2b6f9efaad0",
+"sha256": "72f6da86b3ae64d5172f586b94b01a5c5470e2ab93517646ad84decc57855a1b",
+"coins": [
+"JAILSTOOL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-coredao-core-v1-0-12-network-upgrade-blt5949c02cf3b9a566",
+"sha256": "5920fccf6df82ed804a07f4ed90466c910f380f9975c8e36c0762c05ba442f0f",
+"coins": [
+"CORE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-sei-sei-v6-1-0-network-upgrade-blt102b342650e454d8",
+"sha256": "03176e8c1d7ee94d969731e013c4bcdb2498583531145a10db7c19646f2ea31c",
+"coins": [
+"SEI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-parti-particle-network-for-spot-trading",
+"sha256": "7819bd6241a9bbd5ceacb9dbf297471ceb34074834d2a4c941492d00efd12cd9",
+"coins": [
+"PARTI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-soxlusdt-dramusdt-perpetual-contract-aug-1-2026--artcee89f0e4b81",
+"sha256": "d49972dd33fca5e8ae1d034b7a9907d700e96b25d47c95e085c5fabd7d67c252",
+"coins": [
+"SOXL",
+"DRAM"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-hntusdt-wavesusdt-oct-29-2026--art1a544c9a4e86",
+"sha256": "9b9ab1fdd6c3aad5bad4b03e1c7a75c5be667be02e21785d6de62a5ce3376522",
+"coins": [
+"HNT",
+"WAVES"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-shellusdt-perpetual-contract-blt01689546b450209a",
+"sha256": "175c68819e310626e4e27069128da442a3a2384c33d48f49092dd8497154a2ca",
+"coins": [
+"SHELL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-kernelusdt-perpetual-contract-with-up-to-75x-leverage-blta001d3b6364d704c",
+"sha256": "42fda12e9f4da8282a206ad467b82860d9c616964e1dafd509e79d50afabde2f",
+"coins": [
+"KERNEL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-elxusdt-perpetual-contracts-blta7ce5d2171893dc5",
+"sha256": "e906e1a0518da6029db713ec05320043727349380b5ebde9c56f56279777ff5c",
+"coins": [
+"ELX"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-secret-scrt-v1-15-0-network-upgrade-blt0fc55e0c0a82842b",
+"sha256": "70702a94048dfac627d47d92a49ce5fa5654f241ce9fdb25be4978e18533d2b6",
+"coins": [
+"SCRT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-sahara-ai-sahara-on-spot-blt506cbfe0e82cb5df",
+"sha256": "ef6a6fd143b9f307209092ddd75f15d3b5b2cee156f90d07c86308eb5ce24429",
+"coins": [
+"SAHARA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "scheduled-maintenance-notification-and-email-system",
+"sha256": "f23d77aaea4744501164b58f0d21f6373b12771848305297dab0eb24cecdabd0",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "1000toshiusdt-migration-from-innovation-zone-to-main-board-trading-zone-blt364f169d909e52da",
+"sha256": "899e6ef59bc0ee5d74a227fcfba6cbec73f6aaada71d357940a0d90543f8bb33",
+"coins": [
+"TOSHI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-10000elonusdt-perpetual-contract-in-innovation-zone-with-up-to-50x-leverage-blt337eba4dd2a10970",
+"sha256": "eaabf51b66503979e7d1354e2b185ce2da927985637dfb1de93c2b883c97fde6",
+"coins": [
+"ELON"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "listing-of-skrusdt-on-bybit-perpetual-pre-market-on-jan-20-2026-11-30am-utc-blt88ecb3a4dd0d1ac1",
+"sha256": "87d8142cbdbe4cf5f46a660d995ef833956641b55fdd95c9bd3f8f5ebb993d7c",
+"coins": [
+"SKR"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-mantra-mantra-v8-1-1-network-upgrade-blt1e49935ce51a7d48",
+"sha256": "65f5515f3f90f62cc83d7df904b1913164e8e6f1fd2583eb1770d410403fd518",
+"coins": [
+"MANTRA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-several-futures-2026-02-23",
+"sha256": "d8c499932775329c94b93cc9f9453fb26b7f1920a873acfe2d256f543343116a",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-zk-usdt-grab-a-share-of-the-196-000-zk-prize-pool-blt6c8e53424fbbb7d4",
+"sha256": "b7cacdba47b3f0347a835cbee32a41f57e104e5edfc7682e242e9c25ac4dd80a",
+"coins": [
+"ZK"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-dec-1-2025--blt97ddf2a54141fddb",
+"sha256": "7db8c8db93289cb552b70e82c620b6e3a5cb407c4202cab91b876554b6b097d9",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-usdt-perps-mar-5-2025--blt220e188cbda8f892",
+"sha256": "adf31441e883397ee06182a34f71bc99e9b6c0762d30ab0e024c3ad6e41f0b22",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-stacks-stx-v3-4-0-network-upgrade-bltcbb32dd7f5bf3f1b",
+"sha256": "422306d332c80885763dbef4c10aa4f66585ef06667c53a3a8a53d4ef0bca7c9",
+"coins": [
+"STX"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-for-resolv-crypto",
+"sha256": "c28699b6b256215b744b72595bec0c4f5fd81bc7670e50919d3837af1857018b",
+"coins": [
+"RESOLV"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xwdc",
+"sha256": "9296ad934e7eec49b109fab883bbfb6d4d649ec1eedcad70eb5a698212ca4282",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "gigausdt-migration-from-innovation-zone-to-main-board-trading-zone-bltd147f866f472ab89",
+"sha256": "1392ad80190a24d4cd027439c6c81a464c89cda795123f80f2cbdcdb8e506f1d",
+"coins": [
+"GIGA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-will-launch-kat-usds-for-spot-trading",
+"sha256": "67665f49ee778505c03f92208924ed412500dc2bb9c8d4245f9d54b41fa27c44",
+"coins": [
+"KAT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-fheusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt637d75a7fe889e48",
+"sha256": "1a8f513dda9ee843b9bf6f73777b90f36ee954e9ab7101d659c4065395fc85de",
+"coins": [
+"FHE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-shellusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-bltcb994e05becd1889",
+"sha256": "1d20dfb931912d1de52c2fb989062b2a1e36935afc3f6c886201ac92fdecb455",
+"coins": [
+"SHELL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-xion-xion-v21-0-0-network-upgrade-blt7a2762202d79a67a",
+"sha256": "a3f36c4f270a832ffbb6254628ffc81de82d2813c2e65d3cfd98d9c92f162946",
+"coins": [
+"XION"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-nsusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt226e6af39960fe52",
+"sha256": "47fbe737c87e20591f6f7e9f76489770950ae067dabfdebb53185f29774feeb5",
+"coins": [
+"NS"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-rifsolusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt415ea97ad192c9e8",
+"sha256": "f4d57e66f28c2824a93066b58458093d6e81a5a80f713039610b235fa5484617",
+"coins": [
+"RIFSOL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-pre-market-perpetuals-for-chipusdt-on-apr-16-2026-10-00am-utc-bltd5019c6016b3cccc",
+"sha256": "c8f00e4dc4918eef2777db3296540813d8c3a754e5d6c3ef916606b18b609fb3",
+"coins": [
+"CHIP"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "scheduled-wallet-infrastructure-upgrade-starting-december-12-2025-blt7f02f08d786dfd1b",
+"sha256": "9d3bad50f4f7e23e343ec00d5932ea89a9c43a5eab1bd9169b5c975fb496e24b",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-10000nftusdt-perpetual-contract-blta98c927fd4e41c22",
+"sha256": "0121310ee498833caf3f36042a5b9c5414130332507d0b11f3a98f06541b1fc6",
+"coins": [
+"NFT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-ctcusdt-perpetual-contract--arte6362dea115a",
+"sha256": "3ebccca71d697e73f240becc33a7a78545a272ec3ce167b658d76e25abf63d42",
+"coins": [
+"CTC"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-campusdt-perpetual-contract-with-up-to-25x-leverage-bltc621bd9dfec0211a",
+"sha256": "87da832d34089d0b984cf2586d95ccf792883969f64cb4f27eee93a978fb2748",
+"coins": [
+"CAMP"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-ai16zusdt-perpetual-contract-bltfa257d25a7e6b99e",
+"sha256": "d3e9f387b0b50fac7b9e080b5f9318e7eb9a48b37014778f1aeb51f7eed08018",
+"coins": [
+"AI16Z"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-defituna-tuna-on-spot-bltc853770c4854b247",
+"sha256": "7f56322b3907b06f4ce30f6db4203f9aeb19919cefa17250fba27d29d2a14e0d",
+"coins": [
+"TUNA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-nibiru-nibi-v2-7-0-network-upgrade-bltdd2bf28c1f0c0368",
+"sha256": "3a75be63b4e2aeba905710da5550910871d159bb3f48ef01a33637d737a89de1",
+"coins": [
+"NIBI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-perpetual-swaps-and-futures-2023-05-25",
+"sha256": "7f4ae769f7065ac37d76d52ef965d89edf8ce0434c57045b146c57f99d2dcb26",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-change-funding-fee-collection-mechanism",
+"sha256": "0467993c3c7b28f01fd89d867678086712c0691b00437dd1f30a836d84f63ef6",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-selected-perpetual-contracts-oct-24-2025--blt9c657cde756e2f20",
+"sha256": "00f4d3dd274e4a3e601107d78451d2a3443f96be0a1dbb78f6f05a14f3042f09",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-will-launch-yb-usds-for-spot-trading",
+"sha256": "46e3ea782c148878a466170096cd2df920936a12cc45e2519024926e4d28adbc",
+"coins": [
+"YB"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-nc-nodecoin-for-spot-trading",
+"sha256": "9f68d7451a6e0e1ec728cd91490485c23cda38e018654dde792b993db87be3b1",
+"coins": [
+"NC"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-vrausdt-perpetual-contract-blt634b36761d5d96de",
+"sha256": "763684ebb88e225eb365205be9781a8ef34c45dc74ad020c011754f728e78b65",
+"coins": [
+"VRA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-components-of-several-indexes-2023-10-17",
+"sha256": "72e311c79c6323a452c7226f0c2558c93a20fc692e8e7f8926927ba491c76652",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-perpetual-futures-20250625",
+"sha256": "3b7693efbc6d5c63c120d782a49aa74d48342041973720e104ee93cf3a6b7748",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-xrdusdt-perpetual-contract-bltacc1b96e5a16bcb7",
+"sha256": "840561f59dae5a2fa43210c28da8cdd9dd340d5cd93a0e57670cdbb42dc8b5e9",
+"coins": [
+"XRD"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-cbk-flip-fuel-ol-paal-saros-stream--artc357601e1303",
+"sha256": "db57cd87384fb15dd7c9f8aa41febabc41edc478fb3e0f8a0fd4bd4f7f417470",
+"coins": [
+"CBK",
+"FLIP",
+"FUEL",
+"OL",
+"PAAL",
+"SAROS",
+"STREAM"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-usdt-perps-jan-26-2025--blt13de1e3a0fa0607c",
+"sha256": "53b914a0224b9b728a05f9ef57c910458b06036e95eee15f9f82e3906dae8b5f",
+"coins": [
+"BAN"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-cfg-crypto-migration",
+"sha256": "42fbc99132e1e4b14ea10f32b0d28b0e303b87f26322f4f8e9849da8e2ea28b3",
+"coins": [
+"CFG"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-actusdt-townsusdt-perpetual-contracts-blte9a0200dc4c5bab2",
+"sha256": "40b3ad5bc3db40a15725baea125081122bc8f01cb841949092b4d8c6af3cd458",
+"coins": [
+"ACT",
+"TOWNS"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-10000000aidogeusdt-perpetual-contract-blt411c241bf1cf6b3f",
+"sha256": "8f7e10e270704e4f06ee4b45ba97fe3cf34158be60ba4029d6236eab020ae545",
+"coins": [
+"AIDOGE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-avlusdt-jan-15-2026--bltf97bb7214b495300",
+"sha256": "80bf4b32c38e1b03dac3103417c7b7aad8492923009619f6f31ae6dea103349e",
+"coins": [
+"AVL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-zenusdt-aug-1-2025--blt34ad3fe34dc4b8c6",
+"sha256": "f00b9508c4893e549e670e3149292317edeb315acc0dd739b2831340fab3d8a7",
+"coins": [
+"ZEN"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-1000000babydogeusdt-perpetual-contract-jun-11-2024-bltb7d1458eb76cc4f2",
+"sha256": "cb4149e2c667a562fa1b23c8f92ed863af62464a63547de0a92f44df59b31dea",
+"coins": [
+"BABYDOGE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "-update-temporary-suspension-of-tiered-collateral-value-ratio-adjustment-batch-3--bltbac598a11b908a0f",
+"sha256": "dc7cd4bdd7f0c3f3a12ce0103edef136102d358bbc29f37c93e2adbe55b3356f",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-solv-crypto",
+"sha256": "36fa24cecadd7c94cdad1a726a6c61c2ef23445ee54bd56068ac5b383137b097",
+"coins": [
+"SOLV"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-moveusdt-perpetual-contract-with-up-to-75x-leverage-blt901003aabcfca660",
+"sha256": "845c5476ac98a04d75812a208765a1bc1d32b4d4e6f87dedcef56386fef7d961",
+"coins": [
+"MOVE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-arweave-ar-v2-9-0-network-upgrade-blt29c434cb48211b57",
+"sha256": "982f2502dfcf20e47be63e1dba93342a06e77b98774ff5bdbbc15567fa0abb2c",
+"coins": [
+"AR"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "listing-of-unitreeusdt-on-bybit-perpetual-pre-market-on-aug-3-2026-3-00am-utc--art9fbc4da358f5",
+"sha256": "99d70dd708e6efbe82f50cf02cf83820c653a53b15288dacf25f7afb10202be3",
+"coins": [
+"UNITREE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-vicusdt-perpetual-contract-blt4f9f008df348e6ee",
+"sha256": "15480f4fa101ba51b798f4cb60420cfdbac07b24c03bcbff1a063d978a2ec383",
+"coins": [
+"VIC"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-4usdt-bluaiusdt-jan-24-2026--bltcadde04bc676ad39",
+"sha256": "148f7e9bdb94aa6865b49d7f3b7da2035fa5dd94d20c79d038971b580a2a8b98",
+"coins": [
+"4",
+"BLUAI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pre-ipo-pre-market-perpetual-futures-for-spacex-usdt-openai-usdt-and-anthropic-usdt",
+"sha256": "251a4e522c0effdf999fa65042ee3570a27c351116b5f7c82502a627fc2d5dc9",
+"coins": [
+"SPACEX",
+"OPENAI",
+"ANTHROPIC"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-reduce-the-number-of-confirmations-required-for-deposits-on-eth",
+"sha256": "d09aa0d57cc782ef7fdcde48e3ff99053b6151178a4632260e7d14e1cc819c33",
+"coins": [
+"ETH"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-dos-crypto",
+"sha256": "f72b5b7a04891bb8e107398d77c09c4993b6bc238917c434ceb7c1753969030b",
+"coins": [
+"DOS"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "change-tick-size-for-usdt-perpetual-contracts-blt1482d97be496bc0f",
+"sha256": "4a06df0c12afde2077b6290c8c755b27be0e0bdb9bd16828d1bc1466e3c00811",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-flow-flow-network-upgrade-may-15-2025--blt02f1809a261a7434",
+"sha256": "0c82b863d0a37438d93523c21f651d5380e6a7a38fb7b6b51404293cb1e23c53",
+"coins": [
+"FLOW"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-gns-crds-kok-candy-and-intx-bltb24d89a3d6781756",
+"sha256": "84e69684a4296ee6b78f9d1f23a1a5fe918dbec0faf883046a0e0c5d33a9094c",
+"coins": [
+"GNS",
+"CRDS",
+"KOK",
+"CANDY",
+"INTX"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-1000000peipeiusdt-perpetual-contract-jul-4-2024-blt2bf0ea3ee6348c30",
+"sha256": "5c69bde146f4c061ec4397ab63c62e1c2b603deafae3444b520e9a6067349259",
+"coins": [
+"PEIPEI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-lists-btc-and-eth-simple-options",
+"sha256": "55c7577ab44289024538c0bbdbf7d5a96aae8f68372dadeb92319206c124c3df",
+"coins": [
+"BTC",
+"ETH"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-datausdt-perpetual-contract-with-up-to-12-5x-leverage--art34c5cee4fca8",
+"sha256": "08d379573ae58d306f43f1d7a05f9c7b252a899a48f913c69f11c5784c5db457",
+"coins": [
+"DATA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-block-street-bsb-on-spot-blt2595c9b542f6aa7a",
+"sha256": "61f19966d6534dfed7942348f776248f42e3e6229fcffccf2cf64903a92d6f8c",
+"coins": [
+"BSB"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pulsechain-pls-for-spot-trading",
+"sha256": "5689a371ad8bed6e5fde21a17dacdf78ee25cf3ce14a5eeca0d292feb3c99490",
+"coins": [
+"PLS"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-qqqusdt-perpetual-contract-with-up-to-10x-leverage-blt5f25ec60d327aaa5",
+"sha256": "0ba4b8a91992166f3b9edce7547cedc744f3280e89bc05d3c56fd4081ac85745",
+"coins": [
+"QQQ"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-liteusdt-perpetual-contract-with-up-to-10x-leverage-blt32d5c32f2ad71c19",
+"sha256": "35151f6f8c8274d9c6fa1684964811a8fe27477cc5fa43edb933e03f5491cdb9",
+"coins": [
+"LITE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-coaiusdt-perpetual-contracts-blt57693d6898a522d3",
+"sha256": "5f7aab260fcc50461cc58db9f69b40223b5878f5602eb2daffc1df5ba2157c43",
+"coins": [
+"COAI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-starknet-strk-v0-14-1-network-upgrade-bltfc5fbd63beaa3890",
+"sha256": "c473ae84797366bc6ddccbae24a623ee55095f8ebc53e68bff0bb51cfff6ad0e",
+"coins": [
+"STRK"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-story-ip-v1-1-1-network-upgrade-bltcac2d6f488b36d2f",
+"sha256": "71f71b0a27915ac14048e85df873b3f7170818344f53df830ec25b39cf0bf5a3",
+"coins": [
+"IP"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-zetachain-zeta-v27-0-2-network-upgrade-blt362807c1593ec18c",
+"sha256": "d4dd2c6b9bb942a4e937b82e228e291e2e0fd8d04c594ec788755b6454569e86",
+"coins": [
+"ZETA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "listing-of-redusdt-on-bybit-perpetual-pre-market-on-feb-26-2025-10-00am-utc-blt33a34bb473fc04c9",
+"sha256": "5b2c08e451536bc675a2b0fc8d8782b0f131ad55d0916c991736ac5d68668a2f",
+"coins": [
+"RED"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-jct-crypto",
+"sha256": "a9ec25eff5a66c42a3f145b52c2c558b03b2f02e11867633ea52313d7bf36870",
+"coins": [
+"JCT"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-zenusd-saharausd-x-perps",
+"sha256": "6009f69df05bc7123f1b2dd790df125843b9814d31da43bb413f33b008d15456",
+"coins": [
+"ZEN",
+"SAHARA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-brawl-usdt-grab-a-share-of-the-70-000-usdt-prize-pool-blte3d2cc1da86797b5",
+"sha256": "427ceb4beeefbc2c5e58e91479ff74adbacb75a66bcdea54b7c46bcaedf4387a",
+"coins": [
+"BRAWL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-pre-market-perpetuals-for-edgeusdt-on-mar-20-2026-4-30am-utc-bltd158a7394ac57ee4",
+"sha256": "ad6236b8923d7f1eee70cf95cf3d8403192ece28610c20836e5557aebb1730eb",
+"coins": [
+"EDGE"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pre-ipo-ourausd-x-perps",
+"sha256": "dcbe1d65f7be8121f2b48c9f89cd7fbd946c80fb7f4d8383f3476bba45455cde",
+"coins": [
+"OURA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-xanusdt-perpetual-contract-with-up-to-25x-leverage-blt689763dbeea9d2bf",
+"sha256": "6498a793c068cc23be2e2db69004e0cb2051d026e2a65d87668663973c6cd8f4",
+"coins": [
+"XAN"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-xnyusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-blt7ec987b308d9a9aa",
+"sha256": "4fc2b083b0a030ae650d0fa843975b68ddf4913967d25525cf8222aee86e483a",
+"coins": [
+"XNY"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-unified-tokenized-stocks-xibm-xhood-and-more-for-spot-trading",
+"sha256": "8a1c3d0a1784bf02b651a10f007229fd25f41a9f5ca4710f58e854d3da2e91c0",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rates-for-tusd",
+"sha256": "823122baa55a37aa70c85b1a7d4fcdf412e45651fc0787615828dd5139b55074",
+"coins": [
+"TUSD"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-bendogusdt-perpetual-contract-bltbb375575463790cf",
+"sha256": "f6af7577ddbc38b7b705c111a3813261d264adf93016a8f2ee6533199e4cd31e",
+"coins": [
+"BENDOG"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-usdcusdt-perpetual",
+"sha256": "274a75cbab5bb00fdf26f99b3d9e679fdd39c6caadbd6c2370731b17868a9860",
+"coins": [
+"USDC"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-cnpy-crypto",
+"sha256": "d0c4884d67d4405c8b4c1c315d35c16a8022fca519b6284544b8a0487b0e67ce",
+"coins": [
+"CNPY"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-cult-on-bybit-blt775feffbf899d43f",
+"sha256": "c85c5dd4a1d10599aa876c4bc5b09b086c0e32b55f8f3002a6418f5453a1ced2",
+"coins": [
+"CULT"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-stptusdt-perpetual-contract-bltf13ab1df442e7cd0",
+"sha256": "c0028a7688d6e098b2359cb16ee01aba8dc69f30ce29248f14395ba4c10d345d",
+"coins": [
+"STPT"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xbsp",
+"sha256": "d68d5dd2be0ddf90864fe4fda18acc8c4c8121bef4acdcd49e469af1c2cc1a2e",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-laiusdt-perpetual-contract-bltb89411381184cccb",
+"sha256": "350f8bf02957b03c0e42dbf4ae25e516d92d058695ba44bcfac3c6c7b449f303",
+"coins": [
+"LAI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-nrn-usdt-grab-a-share-of-the-75-000-usdt-prize-pool-blt396f463cf3a4c1c2",
+"sha256": "aec7af8b9c61ca5825c30cf4ee9e311cb27d998b636295cb95524335a65db1f4",
+"coins": [
+"NRN"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-ariausdt-perpetual-contract-in-innovation-zone-with-up-to-20x-leverage-blt949f39afa4443d62",
+"sha256": "2aecd3b8ad1a6272639e86bebf9800017ac94f20c3ece1f5fceab56b7ebad3da",
+"coins": [
+"ARIA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pyth-network-pyth-for-spot-trading",
+"sha256": "b78d648fd6a068c4e0ee401ec54f3a18ad23dfd1009a6e878698ab472ad04a3f",
+"coins": [
+"PYTH"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-cienusdt-perpetual-contract-with-up-to-20x-leverage-blt87e4e4de6604711a",
+"sha256": "2868a9e1309fee9b05d3112a6eb4a2f6eccf43295e01a4d3def9bd123b69734c",
+"coins": [
+"CIEN"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-michiusdt-perpetual-contract-blt1df020c0f569ad4c",
+"sha256": "5bcf01ea32be37aed0eba64a8bc83eb2a0f65f618a222bd0e9fd5ca937ce844f",
+"coins": [
+"MICHI"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xtsm-xlly-and-xjnj",
+"sha256": "b698c4d864ebbd2248cf547a45853ae3a777ee70d7e876e77ad8e5f347b92b3f",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-layer3-l3-for-spot-trading",
+"sha256": "f62ebbc1ef25489ca8d34605272c4a03be0c87c921275fa7c29e08abf8e200a6",
+"coins": [
+"L3"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "discontinuation-of-pol-as-collateral-and-lending-asset--art1dbdc3a555a5",
+"sha256": "618898a1c97dbce6acd56e6514374883acabcf3c2da68d16d96855ebc639e513",
+"coins": [
+"POL"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-jusdt-perpetual-contract-blt3e4c599d6f34bf87",
+"sha256": "9cb81d8844efad2bcfe707e426ef1e2e0dc51e1f306b0b17c42194d4613e647d",
+"coins": [
+"J"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-spots-margins-and-perpetual-swaps-2023-12-12",
+"sha256": "30c60f44e8ce9963526fd7c7ac283aaccebf3515d23a59ed07ad7bf4fe281271",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-pre-market-futures-for-hype-hyperliquid-crypto",
+"sha256": "8c9d49ba5bac2d75f3be51e325dcfd45fef4310ca37e2ccc32713e29f2f291a8",
+"coins": [
+"HYPE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-terra-luna-v2-11-7-network-upgrade-blt5830be71643c16d3",
+"sha256": "9286b16143785ef1a2c18ff9d4da8cb206746e5723f6af93315028d751e9a826",
+"coins": [
+"LUNA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "wallet-maintenance-for-bitcoin-btc-network-blt15483492bba69dfd",
+"sha256": "cb7ec8446da8fb49daa31571e12a0e9b5fac76b679016f29e6aaa768cfc2b132",
+"coins": [
+"BTC"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-injective-inj-v1-17-0-network-upgrade-blt4d0cdd52746a21b0",
+"sha256": "c9d1970c80c0eb6dd664f3ab91dfdb626e2a0684c9aff27c6722c6dfa875af60",
+"coins": [
+"INJ"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-formusdt-perpetual-contract-blt2bf55ec3e4246484",
+"sha256": "527de93a5ec33bf3ab8ac2d0fdfce5a79c417466beb3fdbf2384d0ba0441e81d",
+"coins": [
+"FORM"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-xionusdt-perpetual-contract-bltf69cc75afd50953e",
+"sha256": "17c9bc58e55da4c5841f512116d78011c622b141cecca117b25097928eadf862",
+"coins": [
+"XION"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-ecash-xec-v0-31-1-network-upgrade-blt9f34364fb0034977",
+"sha256": "8d3236fbce06c1c8239e96df6c2295c2d1e6eb145d0890006a965d4d4c48a368",
+"coins": [
+"XEC"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-spot-trading-pairs-13-8",
+"sha256": "0bf31a3eef72d9b8dc33ac643e64ba69e5ac436e240da6a9a2681c0e6fe69ac1",
+"coins": [],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-csopsamsung2lusdt-perpetual-contract-with-up-to-20x-leverage--artf2bf745905ab",
+"sha256": "b9298a94e712c162f04326cf2b9cac62b5c394f467839be1b5e7e45734ba3782",
+"coins": [
+"CSOPSAMSUNG2L"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-berausdt-perpetual-contract-with-up-to-75x-leverage-blta4517e38a7e8ec0b",
+"sha256": "cf992809a0d530e29077b36baa9abe8403900c315bec2f0b4ead08ee4129d903",
+"coins": [
+"BERA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-phbusdt-perpetual-contracts-bltab110424afea0ffd",
+"sha256": "b268711234378b030ce9201656629595218779e784bd4c742586031d6536e42e",
+"coins": [
+"PHB"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-cysusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt1ad93607d8352a44",
+"sha256": "b2c1ced0273ee571eff6f484ed7817f00d2452aed0f8ce049b338b82454a073f",
+"coins": [
+"CYS"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-vvv-crypto",
+"sha256": "1d69a349fb90f65c079b352fa6c985c9a7446557856a0291f223219765fce4de",
+"coins": [
+"VVV"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-dome-and-fame-spot-trading-pairs",
+"sha256": "261868d2675d97db5c4cbfe013dc2dc91ddfbf9ad8aa52d7629eae6fd35f7d0c",
+"coins": [
+"DOME",
+"FAME"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-kstrusdt-perpetual-contract-with-up-to-20x-leverage--artc11077a42971",
+"sha256": "81a80dec9a1c8b98dce86988efa063b8804bfd0fd20020f022df409ae13a692e",
+"coins": [
+"KSTR"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-zero-prq-iq-arty-samo-and-usdt-usdc-spot-trading-pairs",
+"sha256": "51aa20b31c6863296998cef2f1ed8db433709f9e0a67986a824d2cde3c8a7bf4",
+"coins": [
+"ZERO",
+"PRQ",
+"IQ",
+"ARTY",
+"SAMO",
+"USDC"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-route-on-bybit-blte5b107f87323bc48",
+"sha256": "112a6deb8dd9aa9c291ae5553871c2a396df12e527833e2cae4e538c1302d88f",
+"coins": [
+"ROUTE"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-sei-sei-v6-0-0-network-upgrade-blt2b10dc05b3a0b226",
+"sha256": "897d19252c564c44f6f59f4f370372ed5af1878eb48e89be8799c6126c119fa1",
+"coins": [
+"SEI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "delisting-of-avlusdt-perpetual-contract-blt11101d29d6e960d6",
+"sha256": "a64b73bcc721905b538166d9581da2f8a2636aee15861cacc85c6ae12f25c484",
+"coins": [
+"AVL"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-spots-margins-2023-12-21",
+"sha256": "c36563603b2fc697a7ab2efcf9bb19f742e2774022b8a8af45cf52eefd8ee6ef",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-nes-usdt-nesa-for-spot-trading",
+"sha256": "f7f89c73e6d10a88c6b1f228074525e64390144b04def369cd8cf56a1d9235fd",
+"coins": [
+"NES"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-support-om-crypto-migration-02132026",
+"sha256": "68e82283483e5f3982f54812237c8c5264a714cb18534699a1c30c90dfc921f4",
+"coins": [
+"OM"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-smart-layer-network-sln-for-spot-trading",
+"sha256": "1f6b79ee425bebe4e320dc3baed772b045519ac78771fb621852aec05212f04e",
+"coins": [
+"SLN"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-list-seiusd-agldusd-cfxusd-x-perps",
+"sha256": "02666cfa3d0b12903581ed5f16e5cd30e7b1f89f8ccaa74390755b6b9322699d",
+"coins": [
+"SEI",
+"AGLD",
+"CFX"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-step-app-fitfi-avaxc-avax-v1-14-0-network-upgrade-blt99d03975cb809a19",
+"sha256": "8679dfa327954c0f6a1bed376eba51a8b4f1efec81e29930e64d960fd5629656",
+"coins": [
+"FITFI",
+"AVAX"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-gsusdt-perpetual-contract-with-up-to-20x-leverage--art9c680e7ce7b2",
+"sha256": "331a53db332857a0bfd2e7d57c2a446e5cf2cfd9f5f79c287cfc75d7fe314531",
+"coins": [
+"GS"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "lumiausdt-migration-from-innovation-zone-to-main-board-trading-zone-blt3393c09bf511b107",
+"sha256": "7c562864ab17ecca8d55b64a5c95e4d69a0507002f7044e054db1dd937d557c8",
+"coins": [
+"LUMIA"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "listing-of-brevusdt-on-bybit-perpetual-pre-market-on-dec-30-2025-1-45pm-utc-blt75b76d46f37df871",
+"sha256": "4ccdf75e3a6188deb983cb75bed79eaf44253abf5c7c8c71d7768f123ec78bd0",
+"coins": [
+"BREV"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-pumpfunusdc-perpetual-contract-bltea6306d06b59acf7",
+"sha256": "6e076cf0ec5bf9f8b306399e0a103a6b50050f07c66f63b8654fe92f987859bf",
+"coins": [
+"PUMPFUN"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-sei-sei-v6-0-2-network-upgrade-bltd1896374da7fb348",
+"sha256": "20ec331f9af8ed79b3fd9c1552b636e7711b9edfed75b483c84fd6aaebda606e",
+"coins": [
+"SEI"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "new-listing-fetusdt-perpetual-contract-with-up-to-50x-leverage--art147d2e1a0db0",
+"sha256": "e36a707eee11aa511b22e4fc82a0e53bbec11b5ad57d2a0a91a33693c5a9befa",
+"coins": [
+"FET"
+],
+"batch": 1
+},
+{
+"source": "bybit",
+"id": "token-swap-and-rebranding-of-mantra-om-to-mantra-mantra--bltf301972c59bb7cb7",
+"sha256": "cf6a3e05bc19638d0af4e4974d2299bcfada68d218d5349556859bf27b3a6f6c",
+"coins": [
+"OM",
+"MANTRA"
+],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-components-of-several-indexes-2023-04-08",
+"sha256": "72e311c79c6323a452c7226f0c2558c93a20fc692e8e7f8926927ba491c76652",
+"coins": [],
+"batch": 1
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-perpetual-futures-20251224",
+"sha256": "3b7693efbc6d5c63c120d782a49aa74d48342041973720e104ee93cf3a6b7748",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-kmno-usdt-on-spot-bltf72eea9f19257875",
+"sha256": "4678f4776f444b260b8fde8a40e01b22561f84fa07b8bdf783c904377fa08db6",
+"coins": [
+"KMNO"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-aixbt-alch-crypto",
+"sha256": "bc9309126c5a54cbf56ccd887519e07155d57aca518a8dcdc4c2a11be183f230",
+"coins": [
+"AIXBT",
+"ALCH"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-zkusdt-perpetual-contract-blt856eb538fa884753",
+"sha256": "ecd5bea2b9327165feedd4b2cccc989cb86aa8a84477ad31cc2fe3cffa6ca0fe",
+"coins": [
+"ZK"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-ll-shards-sqr-zkl-ztx-and-kasta-blt830692960ec5fed3",
+"sha256": "1db8b347b379f2d045ddb8519fee114d2a17b506f08c059de35ddef08428d117",
+"coins": [
+"LL",
+"SHARDS",
+"SQR",
+"ZKL",
+"ZTX",
+"KASTA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "token-swap-and-rebranding-of-frax-share-fxs-to-frax-frax--bltf5ddf3022f5bbb29",
+"sha256": "df7da354a241e7b06b86e8e63a4e2183455cf93f595ab3644419bd885d50b993",
+"coins": [
+"FXS",
+"FRAX"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-global-dollar-usdg-on-spot--art30e6f8900672",
+"sha256": "8925ae54a5ca8c7f82aba2bb9f16c7a5f2414f627da75214d6c90e5cfe657bc7",
+"coins": [
+"USDG"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-riverusdt-sxpusdt-jan-26-2026--blta114586f7269eb6c",
+"sha256": "889ba20443bc096fc74d4ff755fdca576f17d6351945942876fca7d063f8ed76",
+"coins": [
+"RIVER",
+"SXP"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-zent-degen-and-scr-spot-trading-pairs",
+"sha256": "88295f9870645e1af2750ab028f09b88ef482d2518f8e4c39d05039484df9f7c",
+"coins": [
+"ZENT",
+"DEGEN",
+"SCR"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-lumiausdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt157632d59c043cc6",
+"sha256": "fa9cd01111399c570121e55640384a15ec8905b26c2be4e0861f8f119fff7c5f",
+"coins": [
+"LUMIA"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-lon-spot-trading-pairs",
+"sha256": "9e8d40c5a49d1648e38fd68431ef82ef427ea3320fdafbe3de238dffa75d937a",
+"coins": [
+"LON"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-gf-token-migration",
+"sha256": "f56ef8e2c1ed7c8258254d85a23426be12a95d098f05d9a459c0ceb648264e0e",
+"coins": [
+"GF"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-catstockusdt-perpetual-contract-with-up-to-20x-leverage-blt3426f308c6b78992",
+"sha256": "6340841764959822617457bd8a5c6e4dc3f1986c4cd714a55a2bda1e81bc8f79",
+"coins": [
+"CATSTOCK"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-pnut-peanut-the-squirrel-for-spot-trading",
+"sha256": "ec6c265650cd8fd10aaf3be66e22ef8fc43c2a73ecaf0620f99817a9ec2f623e",
+"coins": [
+"PNUT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "avaaiusdt-migration-from-innovation-zone-to-main-board-trading-zone-blt994fe715d8b12796",
+"sha256": "e866a790874c83a9c67e04fcc1f6b19e04b6ce02805e748fb40aaf272d8068c6",
+"coins": [
+"AVAAI"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-will-launch-data-usds-for-spot-trading",
+"sha256": "01fddcbff467d7d44d183c7687afb5f9034008f510cbd9dbc66bc8faa1831eb0",
+"coins": [
+"DATA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-milk-bltefdeac69abd58d66",
+"sha256": "69cb6bb2794b44bc9fea2909f7ab1f9ff4583c004c2a7dced3b516f6ae3d5c27",
+"coins": [
+"MILK"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-the-minimum-order-quantities-of-spots-and-futures",
+"sha256": "0d75d95fd28db543831ce262ba39ca656a7fcb75c528e0187b221f355f03ead6",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-bltbf2f8c2806f15256",
+"sha256": "247fa21e6e6d563798e64b3842857c76a807f439916280b1f623f56e11491f2d",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-scrtusdt-perpetual-contract--art705fb3ab79c5",
+"sha256": "0e9a54c73d4b93e11767e0023f9ee1207dbc180da40aca5256d1d8991f529b48",
+"coins": [
+"SCRT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-vusdt-perpetual-contract-with-up-to-25x-leverage--art1a35950bbe4f",
+"sha256": "46478df5f2568d314f69c741ab9857ff51d8cadd6e91f33c824cd6ee0cdd40e5",
+"coins": [
+"V"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-arxusdt-perpetual-contract-in-innovation-zone-with-up-to-20x-leverage-bltfdbcc0ea4d35652e",
+"sha256": "48a96b7a3070f4a96a9a5562816e9e59ec7867d8f00646f781509343191dc768",
+"coins": [
+"ARX"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-polygon-pol-v1-4-0-network-upgrade-bltd83d61da11fa4947",
+"sha256": "2c4a4de22ad7063d8864e06062d096c27f051eeb216c9cc8c4000f46175a5f94",
+"coins": [
+"POL"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-ultiverse-ulti-for-spot-trading",
+"sha256": "3098fac7766ede144c95ad710a5e38fb88f6df120b63f4d4fd96692ea42ba422",
+"coins": [
+"ULTI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-aaoiusdt-perpetual-contract-with-up-to-10x-leverage-blt51052ee4e0e8b037",
+"sha256": "945c2101a1dc67138718c6e8ca9890711b49ea40c57ff2f1883e8a2ccc0bc770",
+"coins": [
+"AAOI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-thorchain-rune-v3-15-0-network-upgrade-blt4e8f0e76590bb06d",
+"sha256": "6b505e8066e6081030e6469bafa2f91915e3881b19cbd0afd21e9b9d31cc71b8",
+"coins": [
+"RUNE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-kaito-kaito-for-spot-trading",
+"sha256": "361a68f42b99f2711a062bd6b73685c4ccaccbd955ecfa348ee6fb2019ba8dde",
+"coins": [
+"KAITO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-velousdt-perpetual-contract-blta7d778f97deeb8d9",
+"sha256": "89db6cac8cfd87e2ca7af70fbc91e40aaaf086da1d5b94a8289217963372ab30",
+"coins": [
+"VELO"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-completed-matic-token-migration",
+"sha256": "f2365713194f61028d25249e3cae3a6064dc46f3fad2769415bf0c23bf2c53e5",
+"coins": [
+"MATIC"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "change-of-tick-size-for-perpetual-contracts-mar-20-2025--bltcad87d1fcc08016f",
+"sha256": "8fda2972a156db1eed09770998524de8ffb98a3e1381a942e68d12d03df3a067",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-babylon-baby1-v2-1-0-network-upgrade-blt3e93a65074c7c2d0",
+"sha256": "b03bf24f41fe49b8a5737fd1df37c5eadf5a044a06ae89320ffa2868379115b2",
+"coins": [
+"BABY1"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-scroll-scr-v5-10-0-network-upgrade-phase-ii--bltff08d3409c873289",
+"sha256": "c1dbca719d1a328091981c914e65207c3d1e1f314ad16442ac7021f98bda5606",
+"coins": [
+"SCR"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-homeusd-biousd-x-perps",
+"sha256": "90e3d7137a107e28a998eb6054220e819eeda7ba8cbc7b9487ae24669f86203c",
+"coins": [
+"HOME",
+"BIO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-brkbusdt-perpetual-contract-with-up-to-25x-leverage--artf4f77dec7ad6",
+"sha256": "92d3d9ed94ca1f027ab84445b8a0a069f8c55a00de6ce9e57deb8c7f924454a5",
+"coins": [
+"BRKB"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "change-tick-size-for-usdt-perpetual-contracts--blt7787c1db0cbdb983",
+"sha256": "1fb5803eedc071c7900ad29a3f7eb1109fec55e3fefea560b1df68ffa5c18322",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-funding-rate-interval-for-qtumusdt-perpetual-futures",
+"sha256": "2ee479be16284c856e5ce9f3176a3a8d5ee28580b5c235ec55041cfb4f1cb8c9",
+"coins": [
+"QTUM"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-spot-margin-and-perpetual-futures-20250912",
+"sha256": "f8d444427879f8a0451c494d2c086750f959018265b131d05b15670d2393cf7c",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-aiusdt-perpetual-contract-bltf553f12467c7424e",
+"sha256": "7f26048b2becaae016df0acbfa4e4f3cf484a8f166938ed0a49587a7f0fe2c9d",
+"coins": [
+"AI"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-funding-rate-interval-for-nmrusdt-perpetual-futures-20250923",
+"sha256": "90ef87362d0621f3128992be6deb02617c6d48a8afa47c645e82a93db3848d9e",
+"coins": [
+"NMR"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-heiusdt-perpetual-contract--arte0e94adf41fe",
+"sha256": "826391dff17456224736860fb90f789b46b47011d9d1b4c6bb9fcf0b47c67825",
+"coins": [
+"HEI"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-giggle-crypto",
+"sha256": "d0fd9c80b070b0233a51d8d3c0fe06d6058e5c035f8e0e3056e1bf37f8607ed1",
+"coins": [
+"GIGGLE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-skhyusdt-perpetual-contract-with-up-to-25x-leverage--artec82c8aa95fc",
+"sha256": "45f291da22ee6c23ea76d643415e2b098d87cb439b317cfe03c0bd43c4d70e98",
+"coins": [
+"SKHY"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-will-launch-ai-usds-for-spot-trading",
+"sha256": "b1a3569e35bb8fe622e6a9f00535f4492a32ac5f67abd7f03fd6f635dc8ba2f3",
+"coins": [
+"AI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-selected-perpetual-contracts-nov-24-2025--blta9146a3213d34338",
+"sha256": "89eddce93eb784df52982922b20da9bfbf00bb53b072d92275b6c7f150990f06",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-multiversx-egld-v1-8-12-network-upgrade-bltaa8c4822db162327",
+"sha256": "5ae59ec46a999b243fdd75eeb210158e274148ecb81b5a5a1e8f58fa499a6246",
+"coins": [
+"EGLD"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-wal-nil-plume-crypto",
+"sha256": "ba91559799a15cf8eb8e257ea675c7d71134c57574c02b27c22b27c409add9aa",
+"coins": [
+"WAL",
+"NIL",
+"PLUME"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-turbos-ladys-sidus-and-pineye-bltf54d14adf6cd7eb2",
+"sha256": "422ba191a93545d542ea18be972d981e27b6b872f704c465bc905f986b0d2acc",
+"coins": [
+"TURBOS",
+"LADYS",
+"SIDUS",
+"PINEYE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-goat-goatseus-maximus-for-spot-trading",
+"sha256": "ae0f790bbac93fe58785b270ec062a1cee6950f90138403325d0c2db49bee5ae",
+"coins": [
+"GOAT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-zilliqa-zil-v0-15-0-network-upgrade-bltf7c3a3fbfd42b0f1",
+"sha256": "398e70e6a05fbae92999da77915784a018b34b86b6e84ab55cc83879902dfe1a",
+"coins": [
+"ZIL"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-announcement-on-listing-matr1x-max-for-spot-trading-and-commencing-call",
+"sha256": "505819b8003b7eeed4712db569457c71e722b7d156161fc4d8ef8f99435f074f",
+"coins": [
+"MAX"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-polygon-and-cosmos-mainnet-upgrade",
+"sha256": "ca3bcb728bc538cde78df17222d8d3eb8add82b324a874996347a81e95997af1",
+"coins": [
+"POL",
+"ATOM"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rate-tiers-for-multiple-tokens-20250508",
+"sha256": "1b63ab9f2ff0ea18df0f64ee4ee45e81a36ba6b1b1ef4fa956dc0b048ffff5aa",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-base-network",
+"sha256": "a4364025fbcd9744ca7a09c4a3a228c03ffa32376a86829aa6636647a2448ca9",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-margin-trading-pairs-20260213",
+"sha256": "037302709ff5735e84f7b1c7cfcf7f46f947512d43582dfef159dd4389bb7c77",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-usds-um-perpetual-futures-20260505",
+"sha256": "ae93910028fa8b22ab8b83e8a9bf4c2e6f6e842930d0650c58809abc738bcca4",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-sei-network-mainnet-upgrade",
+"sha256": "c5d4797398b83cc2179f5cccdb5bb4d4d2640de64b98fa0af181cba5bb28e797",
+"coins": [
+"SEI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "updates-to-dot-loan-collateral-value-ratios-blt28157d2c89b80c48",
+"sha256": "3f34d12ff554a55656f83ef771d13a99daaeebaca36dde1732500b4ce17d17b5",
+"coins": [
+"DOT"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-h-aero-syrup-crypto",
+"sha256": "818658e9999e075f6e7cb798e04564f2f51957dc1546ed8cb26165b9b266fed5",
+"coins": [
+"H",
+"AERO",
+"SYRUP"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-cosmos-atom-v25-1-0-network-upgrade-blt67b0b6d055c7f356",
+"sha256": "df1396dbe367f43a45871f50ac30ebf1f8f7c63edf587967e4aa9df1c0bfaab7",
+"coins": [
+"ATOM"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-zetachain-zeta-v36-0-0-network-upgrade-bltd4cc8cf8adda64a3",
+"sha256": "d1bbe824ce8d72ad6b27e22c85b756157954a76ba249688921d2176aff7cdc01",
+"coins": [
+"ZETA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "listing-of-robousdt-on-bybit-perpetual-pre-market-on-feb-25-2026-10-10am-utc-blte47bc7e6a87bbdd3",
+"sha256": "d6e67b2cdcdd1dfe0d8ba21f102a92d1e2f9521039d04333b0bb0ee97d2d3211",
+"coins": [
+"ROBO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-hpeusdt-perpetual-contract-with-up-to-20x-leverage-blt6c1c66df5aff8cfa",
+"sha256": "3c71b70f87fd3928cec064d64b5b17200df883348d21670c30aa61dd11fd0bd0",
+"coins": [
+"HPE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "postponement-of-anoma-xan-spot-listing-blt10e5c229c89b9d68",
+"sha256": "d11988a2136e4c7b688a380642c13771e4d6e268e5ea2b7dee7095310d4212f2",
+"coins": [
+"XAN"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-perpetual-contracts-aug-21-2025--bltbc416c2f30472bac",
+"sha256": "cdfc34ab3f5bc1183bd1117201d94195b449e88d47afe495b17051b330200ea7",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-brusdt-blt73d4c87f788bdd27",
+"sha256": "48561c48f60bf6024f0e47a295723a48e76af01dc508ae8e4e8b48ecb30fc4e5",
+"coins": [
+"BR"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-sdusdt-perpetual-contract-with-up-to-12-5x-leverage-blt6143f4a58b80453f",
+"sha256": "4bd52d300848298a08f416da7c19cb291b0d846379882506f6e93a72ba6c4abe",
+"coins": [
+"SD"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-aluusdt-perpetual-contract-bltc406f0223e110bba",
+"sha256": "71ad1f5a764580587f4a67373263a3115004d29a32408be84209dffb267044dc",
+"coins": [
+"ALU"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-fwogusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-bltc9340f9c6ec18170",
+"sha256": "b285a4fc3c0410c7296f955bb983f00c1526ad17711c74b03b39ca0e5920ecd6",
+"coins": [
+"FWOG"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-ctusdt-perpetual-contract-with-up-to-20x-leverage--art4fe8469b5876",
+"sha256": "8ad594d613bdc536964ff8ba80ddd0a4af80a851a1d46779dc4be10fba56cea0",
+"coins": [
+"CT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-uselessusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt9b79837b75e9bba6",
+"sha256": "13e9b4a54456508299c2b79f83535103d15279d720476208de9a5d4db71b7681",
+"coins": [
+"USELESS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-perpetual-contracts-nov-7-2025--blt2f3120ae242a54f6",
+"sha256": "f10bab4af8a01084fb0a1dfba00d5e7e89adca6470d7da9bd6bfee2f6c8f1c9e",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-gramusdt-theusdt-jul-18-2026--art8081ffc35a46",
+"sha256": "3af971c5bd880aaf0b3ea95f38aed57b7187b7b48ffd8027cb2def2565e9a298",
+"coins": [
+"GRAM",
+"THE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-ip-story-protocol-for-spot-trading",
+"sha256": "2828dd5c9e785f35bab8cdef2a34da13246f9b851fbd50cda8228599e533534d",
+"coins": [
+"IP"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-spkusd-x-perp",
+"sha256": "24e22d4d0c429db7ec45ea741dd59a2f18d8be7d3965f0df518d14e76462e3d8",
+"coins": [
+"SPK"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-dash-dash-for-spot-trading",
+"sha256": "94f4dd712186a80a4fcbfd432b59b818ddb28d4562df80f1e6a15532cd00deeb",
+"coins": [
+"DASH"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "discontinuation-of-icx-as-collateral-and-lending-asset--artbc8af3246e7e",
+"sha256": "8201d2025bf1e5688926c916f6569661b90606d8d9276f8913b88025205c9397",
+"coins": [
+"ICX"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-cosmos-atom-v20-0-0-network-upgrade-bltd83c88248a469a38",
+"sha256": "82f49169afea2c1a9192b605c022d4a4f530f0be6f3b7b217f194ac7e93b2154",
+"coins": [
+"ATOM"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "successful-completion-of-mojo-token-migration-blt0e9172e25c5c836c",
+"sha256": "6b800083e16e9ab5ab532e600f7eb35e7bf83c10daef3b0bc500f0b8c2482b81",
+"coins": [
+"MOJO"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-margins-and-discount-rates-20251203",
+"sha256": "0ead093798aa8d3b7e0ca600145da7d177cf1d63b77bc049bfb2c04778ad258d",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-dydx-dydx-v8-0-1-network-upgrade-bltd105e3303f939d31",
+"sha256": "6fa97271ebd8e934f2281295b87c0ba290ef647a3c1e3dc28aeabe6c30b9ba9c",
+"coins": [
+"DYDX"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-mmt-momentum-for-spot-trading",
+"sha256": "f310d91a6a5eca2f58a2d14341e23fe1ed42c7cd77bef95a6b88d9987dad771c",
+"coins": [
+"MMT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-celo-celo-v2-1-0-network-upgrade-hard-fork-blt98cc18fb465992c2",
+"sha256": "0d9c25a91d91965f9bf52319461e67a61e10377d00d30afe1bca174fa445620d",
+"coins": [
+"CELO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-bmnrusdt-perpetual-contract-with-up-to-10x-leverage-blteb4e07f70c7285e1",
+"sha256": "f14a1c578a51c6b2b4cb571f346235adff65e2d290c3eb30ffc5a943af5a2147",
+"coins": [
+"BMNR"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-margins-2023-06-02",
+"sha256": "063ab2259eaaaec92bf2be12c060b2e3304f6debf4d1292e2e230c0fd5bb0d96",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-injective-inj-v1-17-2-network-upgrade-blt39f238cb904171f8",
+"sha256": "a0521269ca940ada6d14ea7471d340d108982f06365f9f6a7d74545a2fe2e2db",
+"coins": [
+"INJ"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-spxusdt-bltd589d1f987cab48b",
+"sha256": "6336b7a526871598f04607ae881f249e7cd25a72025ce1ea7e03c71572f54215",
+"coins": [
+"SPX"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-akeusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-blt72c9daacd5f17137",
+"sha256": "3bbd656ff40ac40660fb2b40ba1eb8946de169044a7dd5cb6dc568862e90f7ee",
+"coins": [
+"AKE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-polkadot-dot-network-migration-to-asset-hub",
+"sha256": "9e177c80421c04459a2ae539a0a0203af93f079d2e49243622c915e16d4ee113",
+"coins": [
+"DOT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "changes-to-funding-rate-limits-for-perpetual-contracts-apr-16-2025--bltadc6b49fd38f268a",
+"sha256": "8f4c8231216aaad6f1c7617fcd762e0572a08015acbe6082ec17e33b004cd724",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-sapien-crypto",
+"sha256": "40f88e0d2be0562541744aeb140825fbca11252864b1216ff45c37bd22e28ca9",
+"coins": [
+"SAPIEN"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-blastusdt-perpetual-contract-jun-27-2024-blta7bcdd7a13356e4f",
+"sha256": "cfa1290a93e2f9c41caaa0bb23b2e77b5a79418f64526cf9016ca7d26ad50f84",
+"coins": [
+"BLAST"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "discontinuation-of-drift-as-collateral-and-lending-asset-blt9385ed0b6060823d",
+"sha256": "4e1d4499b67d71f4d069b44dc03cb3c495f665d9768f9bcf7c98284ec9b5051b",
+"coins": [
+"DRIFT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-xion-xion-v17-0-0-network-upgrade-blta690cf504e382422",
+"sha256": "d512e4ce65b5dc7990bd287284d57b673cecfbb818a45594e8923582d046a224",
+"coins": [
+"XION"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-luceusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-bltb824316724b236c8",
+"sha256": "b4da9a92de28c24b8560a4b9344887e5e6bf5b06d6a4fa1de33d1c2a9716ff9f",
+"coins": [
+"LUCE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-ethereum-eth-v1-16-7-network-upgrade-fusaka-hardfork-blt3fd9a6d4875f3fd0",
+"sha256": "35159d8a09962cab89d31703958945d9e980933de3a0ddd87256834c87f3ae50",
+"coins": [
+"ETH"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-several-futures-2024-04-03",
+"sha256": "4fd1c615c1e3b3c5d4f783941c2f2c6c413c0e3354a76d967eefd8252429d297",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-meituanusdt-perpetual-contract-with-up-to-25x-leverage--artf28854e4db7b",
+"sha256": "a68675e579f3c2147893956170bbb92071f2324340b66b6442538a39bbdc84a2",
+"coins": [
+"MEITUAN"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-coin-margined-perpetual-for-hype-crypto",
+"sha256": "227f692444343f7e492576c0f866d5510ddd875b666ad8008fb704074074adff",
+"coins": [
+"HYPE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-xdpusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage--art4ecba634c35d",
+"sha256": "f6f59bf2fa6fc1d372678f41ccf5e39f56453766da35d8ca5ca576a311a62f6c",
+"coins": [
+"XDP"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-iotas-stardust-upgrade",
+"sha256": "b0a8ddd5174a555402a44bcf11b00b8c3c651b5c5a6153f871cf01864d1d21ce",
+"coins": [
+"IOTA"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "update-on-the-ordi-token-deposit-and-withdrawal-schedule",
+"sha256": "6ef6b1fcd13d0861bd2bf3539f607d9b6e834f7ff668bb6b05c73130152ab634",
+"coins": [
+"ORDI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-near-protocol-near-v2-1-1-network-upgrade-blt996810f057a5fd14",
+"sha256": "221ac908b869a56318f4b5b9c4b783e0599fee105a7b9a7cbf6a2084cdad2975",
+"coins": [
+"NEAR"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-kiiusd-x-perp",
+"sha256": "67b78f6b2747b0c17d49f0597848ecce407430e6c3ebd31a7da70df5975cc25d",
+"coins": [
+"KII"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-kishu-max-milo-mxc-and-sswp-spot-trading-pairs",
+"sha256": "db68b1b02b761d9dee9e87b8c892ec5ebded1249c325dbeeaa1675f60936517f",
+"coins": [
+"KISHU",
+"MAX",
+"MILO",
+"MXC",
+"SSWP"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-commonusdt-cudisusdt-jan-28-2026--blt7253e932b6dd9576",
+"sha256": "d5fd1a77c55c3f2927a78f33ba6439649d1c8e5fc4aca03c0dffc265bfc2a7f0",
+"coins": [
+"COMMON",
+"CUDIS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-aprs-usdt-grab-a-share-of-a-40-000-usdt-prize-pool-blt343cf92ad7682184",
+"sha256": "e1ad16781d4e48c08c0cf7eb6035551f5d0a5d144cf0f794777168ca654191ca",
+"coins": [
+"APRS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-mvllusdt-perpetual-contract-with-up-to-20x-leverage-blt4ad015ee600688bf",
+"sha256": "ec68651d4cf458c0546d50f8a4eef153b33a00c9ca3bf6b93142b828fab4cdd0",
+"coins": [
+"MVLL"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-dora-icx-storj-zeus-and-elf-spot-trading-pairs",
+"sha256": "fb8ffdb6020d1f8afaacd2dcb01927e93f1d490cade3a4f2d76fcf3af560168c",
+"coins": [
+"DORA",
+"ICX",
+"STORJ",
+"ZEUS",
+"ELF"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-spot-trading-pairs-6-6",
+"sha256": "0bf31a3eef72d9b8dc33ac643e64ba69e5ac436e240da6a9a2681c0e6fe69ac1",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-x-bsv-gog-dia-bone-and-oxt-spot-trading-pairs",
+"sha256": "8efa1cd13c5ea478412352a7c2b40fbc4633eb39dfe2f4428838fbc9ce6132d9",
+"coins": [
+"X",
+"BSV",
+"GOG",
+"DIA",
+"BONE",
+"OXT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-doodusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-bltbf12abc6f5a42168",
+"sha256": "3220abb28c898b40baff5e84bd297d4dcb1ec40997bf2c8bc6429f36759a9ebe",
+"coins": [
+"DOOD"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-spellusdt-perpetual-contract-blt2dfe775c3aae5cb7",
+"sha256": "ce1222b86bc77eb0f9d7bec5dd67250a0668f415e98dd49218cc96d4e8e524de",
+"coins": [
+"SPELL"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-perpetual-futures-for-uxlinkusdt",
+"sha256": "ad8f64787cf4c90c0aa425a149251a383c0b618a5fcbbe55c317ee2ebd7e9da0",
+"coins": [
+"UXLINK"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-qnt-crypto",
+"sha256": "3d34636bae3672d53c2f1012b4e85edf4563cc48cc0b31d884f1ef0b84227c16",
+"coins": [
+"QNT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-piggyusdt-perpetual-contract-blt6aa15e33892d38f1",
+"sha256": "60b13d9f6c57879f476ea7b401eee7c79cd5e3cc9bf2a53b219ad445a56739a8",
+"coins": [
+"PIGGY"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "fan-tokens-afc-city-inter-juv-psg-contract-migration-blt98897c55e497cd31",
+"sha256": "5fbdf026a71b63d51abeeef76d583b278ec360b8547b0cd60c542f6876751207",
+"coins": [
+"AFC",
+"CITY",
+"INTER",
+"JUV",
+"PSG"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "listing-of-lineausdt-on-bybit-perpetual-pre-market-on-sep-1-2025-10-15am-utc-bltb3452859e82c7453",
+"sha256": "85e4a66dadbc79104b9e311246d82b7eaa1402f10d455deaa23f3d8c00b2cfff",
+"coins": [
+"LINEA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-billyusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt776659366dd44e71",
+"sha256": "0f0ac442f3cab2118f9d24f75c63491db0e5cd6ec405b5c850ee026a04c5ca71",
+"coins": [
+"BILLY"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-support-optimism-mainnet-upgrade",
+"sha256": "ff989e48acc4ce734f8796297ebe0b691e2c4688f486ed36a3a22864bc249d81",
+"coins": [
+"OP"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-4-new-usdc-perpetual-contracts-mar-19-2026--bltf653143160da6360",
+"sha256": "e119307cb7df55cb29194ec9af4c892f9fc8ee50f7c332e9ae56dfa4087190fa",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-kgenusdt-perpetual-contract-with-up-to-50x-leverage-blt32406eb7952b160e",
+"sha256": "4f1721ac3c586199ba41c5bb2fb05e522907099cd02d38df63b4d4ca1211ee3e",
+"coins": [
+"KGEN"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-wenstockusdt-perpetual-contract-with-up-to-20x-leverage--art2a95fcd11f8f",
+"sha256": "e4147c032b6166612818fa66138ef11d158625810c45c973cd4c4ce24c7c4a98",
+"coins": [
+"WENSTOCK"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "discontinuation-of-kda-as-collateral-and-lending-asset-blta01d12e69b93a1fb",
+"sha256": "94df3bfbf8a2d034dff784bd73938a177c4d3a7e2961d9e2c9643b6387fda2af",
+"coins": [
+"KDA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-driftusdt-perpetual-contract-blte54d97a13251a6c7",
+"sha256": "27f2b837a206c691b8a0027ed7a1d8224d877e500f94cc374b0b6b06e79a204f",
+"coins": [
+"MASA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-list-bedrock-br-on-spot-blt390bda1314463c58",
+"sha256": "da33b8e91efb74ef2961ebe2e794267cb1b28f8c91fa86180fc41ff76da7a924",
+"coins": [
+"BR"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-dnausd-x-perp",
+"sha256": "3b173f764eda54b38c871dd53dfa1727f77feaf50db76ac87bf9a7889ccd7934",
+"coins": [
+"DNA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-humanity-h-v3-9-9-network-upgrade-blt56d4f156b1e80452",
+"sha256": "69ab18da35beafa013d89bb78574479893263fe9910949cd57c5de8e24e8a585",
+"coins": [
+"H"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-fdusdusdt-perpetual-contract-with-up-to-50x-leverage-blt6a8512fd8b38e465",
+"sha256": "a9c17a8d29dc5f0a15486d0e580569e97449e16bace89e872f9994c2625fbc13",
+"coins": [
+"FDUSD"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-wallet-maintenance-for-ton-network-202501",
+"sha256": "6f587f42eeb3abe8ad97ba892b96ac8a6f017628844df79a62dcdfc8087e7db8",
+"coins": [
+"TON"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-billyusdt-perpetual-contract-blt6d4668b13feae626",
+"sha256": "f18ce038478faec0ad65b17288c8f37b1750a912bd25af8aaede1c3be70f35ab",
+"coins": [
+"BILLY"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-kdausdt-perpetual-contract-blt97c19cec2a69a81b",
+"sha256": "a2c3da8686877e748024f503350c752bc8d3033584b2adc9a628cbedf4297b89",
+"coins": [
+"KDA"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-ofc-crypto",
+"sha256": "229d5cc79e25c4b4ea5f86fc628750c0ffc4b97b57669b0672a2c1e4e75f9976",
+"coins": [
+"OFC"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-espusd-expiry-x-perp",
+"sha256": "fbfb72168a8c8bbaf2db7bfab513a5ab38d405929887c2c688a36e3bdd9df140",
+"coins": [
+"ESP"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-ponkeusdt-perpetual-contract-blt307461b26b681cac",
+"sha256": "e14cd6364943ee98cee3f87f3b342413edc2ea72705c4ab0e129f42010b61287",
+"coins": [
+"PONKE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-casper-cspr-v2-1-1-network-upgrade-bltd070449b6201b163",
+"sha256": "f40318ca2f82a9226aab31d6a7fc80aea2125e7c7b1f96726f2d743ab7c0476f",
+"coins": [
+"CSPR"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-stblusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-blt1d89a56092357d16",
+"sha256": "df31ea11f15989ee09a01c1c5c99abc22b622ec05e4ce5d14f97aeee02251bba",
+"coins": [
+"STBL"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-moodengusdt-perpetual-contract-in-innovation-zone-with-up-to-12-5x-leverage-blt345205aa7f317ea7",
+"sha256": "b70d02e9a6d60650d9115161b7aa9dd88d3dd5744c731bb2db407065f1331cb2",
+"coins": [
+"MOODENG"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-bsuusdt-perpetual-contract-bltae16ad2b43fdc026",
+"sha256": "6f150a429eeb7a1d45afa9327290aaad672cff769bfb343e80c66075475c7c03",
+"coins": [
+"BSU"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-cloudusdt-perpetual-contract-with-up-to-12-5x-leverage-blt1177123514845c76",
+"sha256": "0d8d7b59bab846e193bde89da038cabd665f22f888963c1bf52dfcc4be5e943d",
+"coins": [
+"CLOUD"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-for-spk-crypto",
+"sha256": "a08e2f2d77e911848119bbb8a60f5a0c51f54f969a5006c22f183c6e596044ae",
+"coins": [
+"SPK"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-dosusd-x-perps",
+"sha256": "4a1778bdc214cde8db04f9a03a6a63226f89fc86df7f6e9d7443b85faf29d863",
+"coins": [
+"DOS"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-some-spot-trading-pairs",
+"sha256": "81764bc928cb01a69cf4807d19e427eae787dfcb25d5d50a0e32e3fb760e2a30",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-artyfact-arty-for-spot-trading",
+"sha256": "c5cbd833f759ed3f3d559ce86e85aa431e0ca5ff7d1b87b27a9dcf9b8733ec8e",
+"coins": [
+"ARTY"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-will-launch-linea-usds-for-spot-trading",
+"sha256": "cf258c12b048c49312506ca14f1df84ac24d5a9fc7b5129555edea2f2e3e8591",
+"coins": [
+"LINEA"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "notice-of-suspension-for-ethereum-pow-ethw-network-deposit-and-withdrawal-nov-26-2025--bltec7a08b8f582de24",
+"sha256": "4f49bd6c58a9e7025a2ef48980261bdb1181d6c9f37a118fb40676b36ed20674",
+"coins": [
+"ETHW"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-hyper-usdt-grab-a-share-of-the-2-500-000-hyper-prize-pool--bltcd4d8b53a551fd20",
+"sha256": "663b0653647582eb8bee5aa80359eee71ec601176c306c0ccda12a12a1643ca3",
+"coins": [
+"HYPER"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-spots-margins-and-futures-20251014",
+"sha256": "03b8cb9a28da251828ea99293c88ecbc14bedb029ce5551bddfd65c2b996432d",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-weightings-of-components-for-several-indexes",
+"sha256": "52885cffe2719281fb6538c43b2413618e2d431ccd0b93ee864c5bcda39ec629",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-panwusdt-perpetual-contract-with-up-to-20x-leverage--artbbc24df97cef",
+"sha256": "e374e8dff85b3a153fd0a71ab848862b4bd2078bb20ab2985dc4aa73ba90218e",
+"coins": [
+"PANW"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-upgrade-system-for-trading-services-3",
+"sha256": "ef6e53b35d5fa68ce3fdff29e399cd5c25bf47d189fcbfca727e09b77315dba3",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-kroma-kro-v2-1-1-network-upgrade-blta4d0e5ccf7e194fc",
+"sha256": "d5ab5d667c85c24a3c165f4b8ca525b5bf5111f76f5545d68a90daba521614cd",
+"coins": [
+"KRO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-mitousdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-blt52c7557bd51bc040",
+"sha256": "fcadd3e36b6810cfc5f5249900279ca05376091b4500a9d4cfdf9d5d59966962",
+"coins": [
+"MITO"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-trump-usdc-blta2a71db4b9fd7824",
+"sha256": "ae09d759e0dbc42a2a68aacf2610d5e757bc64b43ea43c5b84eb2e11c5cff2e6",
+"coins": [
+"TRUMP"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-layer-solayer-for-spot-trading",
+"sha256": "3731dbeb5ee9f7f74a4f541ef10c51add9a5dfd50a5c567dec9ed67e2af21172",
+"coins": [
+"LAYER"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-tick-size-of-spots-margins-and-futures-20251021",
+"sha256": "03b8cb9a28da251828ea99293c88ecbc14bedb029ce5551bddfd65c2b996432d",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-avntusdt-perpetual-contract-in-innovation-zone-with-up-to-25x-leverage-bltd039370477cedf1d",
+"sha256": "5fbf532b8a7b53d059ef19838722b91afe44009da80092ef6d9eff879fb85922",
+"coins": [
+"AVNT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-nightusdt-perpetual-contract-with-up-to-50x-leverage-blt708f5245385318db",
+"sha256": "c5400aadc166424768034c02aad7b53a7edadf7636618eb71b92adb2923b0e69",
+"coins": [
+"NIGHT"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-nightusd-expiry-x-perp",
+"sha256": "01b229d9286af20885609ecdd2303c3685cf70e310db86aabfb711e1c83c7bdd",
+"coins": [
+"NIGHT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-glwusdt-perpetual-contract-with-up-to-20x-leverage-blt1c8a222a102dd2f6",
+"sha256": "b3da8a7917fa8bf4575410d5a0a3a07359a75d2cbbc96fee19e53779ba40608f",
+"coins": [
+"GLW"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-cosmos-atom-v21-0-0-network-upgrade-bltb749fc8b67e4568e",
+"sha256": "7763802c651cc1ba1b58fa77dfc5ebe5fedd8600220f2103d2f1e4cc0269fe54",
+"coins": [
+"ATOM"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-delist-1-trading-pair-s-on-2026-09-04-08-00-00-utc--artd943dfd207ea",
+"sha256": "fd57643ac49080f4ddcafc9c66067f2d8fc60dd4fcbb0212b1910d56e7318c6d",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-coredao-core-v1-0-19-network-upgrade-bltcb0b7c9878e4b4c1",
+"sha256": "b682dfeed5f248e75cbd9ddad0d19c5176935d4e887a9bab671e5495209a54cd",
+"coins": [
+"CORE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-funusdt-perpetual-contract-bltc54659b280af361a",
+"sha256": "3a9af7cc0130619ef84207b3f4fb4826914d290291c20f5b284357bbc4e41cf7",
+"coins": [
+"FUN"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-pieverseusd-x-perp",
+"sha256": "2180fc4e4d1de5a6cb13fc734263091a6b1cc8694b0d6a1266505307f1f08e41",
+"coins": [
+"PIEVERSE"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-irenusdt-perpetual-contract-with-up-to-10x-leverage-blt8300b204a12ff6c6",
+"sha256": "37a2ceed571e986221dbc19dbdd9d32862397f45b18db51ad03b749b6bf8a1d7",
+"coins": [
+"IREN"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-discount-rates-for-several-assets-2024-01-12",
+"sha256": "680f648c476b24927866f869ced16d1ea99b957b1ff5e22ea291b2ba33cb5b37",
+"coins": [],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-jailstoolusdt-perpetual-contract-blt1813c0d739a1fa1b",
+"sha256": "e582dd814216449858afc12e7f7e3281c08b955376c79b1265b85d029766e418",
+"coins": [
+"JAILSTOOL"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-driftusdt-perpetual-contract-blt0455257d53be1c4a",
+"sha256": "93d41c9ff1373731a567dba7eaba709517cda67352dc7e52d3ebcb34278eb59f",
+"coins": [
+"DRIFT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-actusdt-perpetual-contract-with-up-to-25x-leverage-blt6859b70006b3802f",
+"sha256": "fe156aaa1478970d9acfa7d57827329481e66633b0cc46ca0f6368b60f8436af",
+"coins": [
+"ACT"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-several-futures-20250411",
+"sha256": "4fd1c615c1e3b3c5d4f783941c2f2c6c413c0e3354a76d967eefd8252429d297",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-delist-several-margin-trading-pairs-and-perpetual-futures-mar-4-2025",
+"sha256": "1a9e5fca6035953781eddc38598c262ec877d368be4c518ea7cc40e4f9b36f4c",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-pre-market-futures-for-cati-crypto",
+"sha256": "469c405e0cbc5c8b78b500db60792b93180fa95033f3e5deda45bceb748ee71b",
+"coins": [
+"CATI"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-safe-safe-for-spot-trading",
+"sha256": "42b74071634d1db508647ffae8921f6bb9388b52fa3d4aebb410ac250bef6c0f",
+"coins": [
+"SAFE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-will-launch-ena-usds-and-paxg-usds-for-spot-trading",
+"sha256": "007189de3a356acb7bf987c6e8ee22132aaed5facb185ad5f24d8a8ea6dfb63d",
+"coins": [
+"ENA",
+"PAXG"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-gummy-usdt-on-spot-blt7133843bbc068215",
+"sha256": "a574cbddf31d86b4f45db49492911bd58f4f419b8683f83c8d30fb9501dfdd13",
+"coins": [
+"GUMMY"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-harmony-one-v2024-3-1-network-upgrade-blt04997e87b7cc1440",
+"sha256": "6ccf53de4f3ad723401073f5a0c77239d7a709f417d4d75cc500a2edcb21cda6",
+"coins": [
+"ONE"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-components-of-several-indexes-2024-01-04",
+"sha256": "72e311c79c6323a452c7226f0c2558c93a20fc692e8e7f8926927ba491c76652",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-position-tiers-of-perpetual-swaps-2024-02-02",
+"sha256": "670617cdd0bb14f3ee35e373fdbfcd8c0dc513ce2eb2fa6c3b2bfcd2d3bc29f0",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-x-x-empire-for-spot-trading-and-deliver-pre-market-futures-for-x",
+"sha256": "69f1b8da29fa21a0781360d43fea89b1faca4d1d24272e0c3a7e780060275ea4",
+"coins": [
+"X"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-ckbusdt-perpetual-contract-bltac85f7f2da3df811",
+"sha256": "7bad9f35fd895356d12a9377870b925b9375988eb6e140d65e0052792d911cc3",
+"coins": [
+"CKB"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-a8usdt-perpetual-contract-with-up-to-12-5x-leverage-blt6c8ec32794e87894",
+"sha256": "1b7ba317a7b404a92b56db4780c3e708558bbb91dca91b97280adfc6ab1800e4",
+"coins": [
+"A8"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-unified-tokenized-stocks-xzm-xbx-and-more-for-spot-trading",
+"sha256": "4df5e5d0ed082d6ce6f20679defe5b968b6bfbbd7e5fe049eaf1f4caa542b8c6",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-xpd-and-xpt-crypto",
+"sha256": "23f131792df3971d960390f2b0918ff057d06ab5b34ae6655072fc83fb2abef8",
+"coins": [
+"XPD",
+"XPT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-zcxusdt-perpetual-contract-jun-24-2024-blt0c38e5b4424def60",
+"sha256": "3003d75a066990eac83f5821e1ce70e46fefb294a306b23d676454acb414b595",
+"coins": [
+"ZCX"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-selected-perpetual-contracts-cyberusdt-notusdt-jun-16-2026--blta5fa0ff9e5486a91",
+"sha256": "6b228bfd7383538adf9f8aed5fc944e6257cbca5579b3e5b5de09574a84989d1",
+"coins": [
+"CYBER",
+"NOT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "usdt-perpetual-risk-limit-adjustment-for-aluusdt-bltc5fd0af4a178ce16",
+"sha256": "8f933db66d33c33c7b74e56eec9648474b066e561a06408fbc1a392f81ff9c32",
+"coins": [
+"ALU"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-pre-market-perpetual-futures-for-kat-katana-crypto",
+"sha256": "51fdee7c689cf475f672ad80668cfcf6bbc5d5dad29f480f13f41203c50cead2",
+"coins": [
+"KAT"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-rlsusdt-perpetual-contract-bltbdab52afe4934fab",
+"sha256": "17e281f6e79093f81486fabfde2c691f0f0444ad2c09ca3c889ca3907404ae51",
+"coins": [
+"RLS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-axelar-axl-v1-0-2-network-upgrade-blt099ee2613dd8c12e",
+"sha256": "74ce53aff929c43232b875b107011c2c6d31f424bcb0caee9f799a7303114530",
+"coins": [
+"AXL"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "delisting-of-prclusdt-perpetual-contract-blt935cc0b75e0fb243",
+"sha256": "d982df630c2c12493c71cc7df41e48f0359aa6a75ca10605d7e532e41d60a3bd",
+"coins": [
+"PRCL"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-cosmos-atom-v25-3-0-network-upgrade-bltea095e72c4d404ba",
+"sha256": "951aedc181bec76e6110088ac148c7be5f2a5e9cabcfd120f9448f52157d3f19",
+"coins": [
+"ATOM"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-flare-flr-v1-12-0-network-upgrade-blt5f36cf9ed326b355",
+"sha256": "d62056d91023324c60132544dd25d87285d55064c962883beb47090bc2762c9f",
+"coins": [
+"FLR"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "bybit-to-support-terra-luna-v2-19-0-network-upgrade-blt03849e16d67f1134",
+"sha256": "699bfb0924801d4a023953fa1130f56d98cf9e9f52ac7e38f0739cde97fe62fa",
+"coins": [
+"LUNA"
+],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-adjust-components-of-several-indexes-2023-08-23",
+"sha256": "72e311c79c6323a452c7226f0c2558c93a20fc692e8e7f8926927ba491c76652",
+"coins": [],
+"batch": 2
+},
+{
+"source": "okx",
+"id": "okx-to-list-perpetual-futures-for-cp-crypto",
+"sha256": "b4324495eeca18f6123f96d2df3bf89ea87400e9004e88d69989dcb605744674",
+"coins": [
+"CP"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "new-listing-aark-usdt-grab-a-share-of-the-3-700-000-aark-prize-pool-bltdc2f0ef6163a40a5",
+"sha256": "ea28a9d0db343fc17cf0949b164b8ea85c95c314130653158139bedad983e3a5",
+"coins": [
+"AARK"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "risk-limit-adjustment-for-yfiusdt-perpetual-contracts-blt4aef4d87cc2cdf3f",
+"sha256": "e2c75b850bb196a17df61eccc5541ed2c67c073eaee352a15634ac20588888d4",
+"coins": [
+"YFI"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "changes-of-max-open-interest-for-swarmsusdt-perpetual-contract-blt33025a0b920c7b26",
+"sha256": "51242a0847ab4380d46d9ab07d5a0272fad59a7c3c6b8e0aa2280a64e18426a1",
+"coins": [
+"SWARMS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "notice-of-suspension-for-eos-eos-network-deposit-and-withdrawal-may-23-2025--blt78f8b1bbfea7543a",
+"sha256": "8fa4e7356f7e2262b381a9d59744cc46933d5686764721dd320f0a09a67bc1b2",
+"coins": [
+"EOS"
+],
+"batch": 2
+},
+{
+"source": "bybit",
+"id": "listing-of-ipusdt-on-bybit-perpetual-pre-market-on-feb-7-2025-12-00pm-utc-blt83012b893a18a49a",
+"sha256": "5e270dbc6218528baacfd47a765b3fab5f6b4829678768ed2ecfe777fcb9e70f",
+"coins": [
+"IP"
+],
+"batch": 2
+}
+]

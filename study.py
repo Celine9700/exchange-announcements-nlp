@@ -474,7 +474,7 @@ def test() -> None:
     write("test.json", report)
     order = np.flatnonzero(scored)
     lines = [json.dumps(dict(source=d["rows"][i]["source"], id=d["rows"][i]["id"], coin=d["rows"][i]["coin"],
-                             type=str(d["type"][i]), group=int(d["group"][i]), at=int(d["rows"][i]["at"]),
+                             kind=str(d["type"][i]), group=int(d["group"][i]), at=int(d["rows"][i]["at"]),
                              actual=round(float(y[i]), 5), **{k: round(float(v[i]), 5) for k, v in f.items()}))
              for i in order]
     (REPORTS / "test-forecasts.jsonl").write_text("\n".join(lines) + "\n")

@@ -155,6 +155,10 @@ def test_text_hides_coins_dates_and_numbers():
     assert not any(w in text for w in ("zeta", "pepe", "aug", "2025", "2.1"))
 
 
+def test_contract_name_x_perp_is_not_the_coin_x():
+    assert ft.mask("To list ATOMUSD X-Perp", {"ATOM", "X"}) == "to list acoin xperp"
+
+
 def test_written_time_is_read_as_utc():
     assert ft.effective_time("Delisting at Jan 2, 2025, 9:30PM UTC") == 1_735_853_400_000
     assert ft.effective_time("no date here") is None

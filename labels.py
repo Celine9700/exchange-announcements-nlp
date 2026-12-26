@@ -1,4 +1,4 @@
-"""Score the coin extraction against 400 announcements whose coins were read off the text.
+"""Score the coin extraction against 400 announcements with labels checked against the title by rule and reading.
 
 Batch 1 (200) was used to fix the rules. Batch 2 (200) was drawn and labelled afterwards,
 and the rules were not changed after it was scored, so batch 2 is the fair number.

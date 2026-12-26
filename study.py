@@ -425,8 +425,9 @@ def test() -> None:
     second = {"type over market": compare(d, y, f["market"], f["type"], scored),
               "market over mean": compare(d, y, f["mean"], f["market"], scored),
               "keywords over type": compare(d, y, f["type"], f["keywords"], scored),
-              "embedding over type": compare(d, y, f["type"], f["embedding"], scored),
               "trees: text over type": compare(d, y, f["trees_type"], f["trees_tfidf"], scored)}
+    if "embedding" in f:
+        second["embedding over type"] = compare(d, y, f["type"], f["embedding"], scored)
     for k, name in enumerate(ft.TARGETS[1:], 1):
         z = d["target"][:, k]
         second[f"{name}: text over type"] = compare(d, z, run("type", target=z), run(chosen, target=z), scored)

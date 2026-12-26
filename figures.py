@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from store import ROOT
 
 BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#666666"
-PLAIN = {"all": "All notices", "delist_perp": "Futures delisted", "delist_other": "Spot or margin removed",
+PLAIN = {"delist_perp": "Futures delisted", "delist_other": "Spot or margin removed",
          "list_perp": "Futures listed", "list_other": "Spot or margin listed", "risk": "Risk limits and fees",
          "network": "Network upgrade or maintenance"}
 
@@ -41,7 +41,7 @@ def depth_paths(report: dict) -> None:
             ax.set_xlabel("Hours from the notice")
             ax.tick_params(labelbottom=True)
         if i % 3 == 0:
-            ax.set_ylabel("Change in depth, log points × 100")
+            ax.set_ylabel("Change in depth, 100 × log")
     fig.tight_layout()
     fig.savefig(ROOT / "figures" / "depth-path.png")
     plt.close(fig)
@@ -50,7 +50,8 @@ def depth_paths(report: dict) -> None:
 def gains(report: dict) -> None:
     s = report["secondary"]
     lines = [("TF-IDF words (main test)", report["primary"]), ("Keyword rules", s["keywords over type"]),
-             ("Sentence encoder", s["embedding over type"]), ("Words in boosted trees", s["trees: text over type"]),
+             *([("Sentence encoder", s["embedding over type"])] if "embedding over type" in s else []),
+             ("Words in boosted trees", s["trees: text over type"]),
              ("Placebo: notices a week early", report["placebo_week_early"])]
     fig, ax = plt.subplots(figsize=(7.5, 3))
     for i, (name, r) in enumerate(lines):

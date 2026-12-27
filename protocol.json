@@ -1,0 +1,101 @@
+{
+ "written": "2026-12-25",
+ "question": "Does the text of an exchange announcement improve a forecast of the next hour's change in a coin's order book depth, beyond market data and the kind of announcement?",
+ "data": {
+  "announcements": "Bybit API title and description, OKX API title. Full article bodies are not used.",
+  "time": "The later of the two times each exchange lists. The primary sample needs both times and at most 60 minutes between them. First receipt was never recorded in the past, so a delay is assumed.",
+  "market": "Binance USDT perpetual bookDepth and one-minute candles, checksums verified. Binance is not where the notice was posted.",
+  "coins": "Coins named in the text with depth files from two days before to eight hours after. BTC, ETH, USDC and tokenised shares are left out.",
+  "kinds": [
+   "delist_perp",
+   "delist_other",
+   "list_perp",
+   "list_other",
+   "risk",
+   "network"
+  ],
+  "groups": "Notices sharing a coin within 72 hours are chained into one group. Only the first notice per coin and family counts. A group is never split between training and scoring.",
+  "controls": "Same coin and clock time 7 and 14 days earlier with no notice naming the coin from 24 hours before to 8 hours after."
+ },
+ "periods": {
+  "development": "announcements to 2025-06-30",
+  "test": "2025-07-01 to 2026-11-30, opened once",
+  "test_fitting": "Refitted at the start of each month on groups that had already ended. Settings stay fixed."
+ },
+ "exclusions": [
+  "fewer than 45 of 60 minutes with depth in the hour before or after",
+  "missing BTC or ETH files",
+  "groups that cross 1 July 2025 or 1 December 2026"
+ ],
+ "primary": {
+  "target": "mean log depth within 1% of mid, 60 minutes after minus 60 minutes before the decision, less the average of the same for BTC and ETH",
+  "delay_seconds": 60,
+  "baseline": "type",
+  "text_model": "tfidf",
+  "measure": "percent reduction in squared error, averaged within groups",
+  "interval": "95%, 10,000 resamples of 7-day blocks",
+  "useful_improvement_percent": 2.0,
+  "rule": "Text helps only if the whole interval is above zero, and is useful only if the point estimate is at least 2%."
+ },
+ "secondary": {
+  "correction": "Holm over nine comparisons",
+  "list": [
+   "type over market",
+   "market over mean",
+   "keywords over type",
+   "embedding over type",
+   "trees: text over type",
+   "text over type for volatility, volume, absolute return and return"
+  ]
+ },
+ "sensitivity": [
+  "model frozen in June 2025",
+  "include notices with unclear times",
+  "drop completed, resumed and updated notices",
+  "delays of 0, 300 and 1800 seconds"
+ ],
+ "delay_sensitivity_seconds": [
+  0,
+  300,
+  1800
+ ],
+ "placebos": [
+  "text shuffled between notices of the same kind",
+  "notices moved one week earlier"
+ ],
+ "placebo_shuffles": 200,
+ "order_cost": "An order of 10% of one side's depth within 1% of mid on a flat book costs about 5 bp. Wait an hour if the forecast says depth will rise. A saving under 0.25 bp is not worth acting on.",
+ "encoder": {
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "weights": "safetensors only"
+ },
+ "settings": {
+  "control_weight": 1.0,
+  "market_penalty": 300,
+  "type_penalty": 100,
+  "text_penalty": 100,
+  "text_size": 20,
+  "trees": 60
+ },
+ "text_settings": {
+  "keywords": {
+   "text_size": 0,
+   "text_penalty": 300
+  },
+  "tfidf": {
+   "text_size": 20,
+   "text_penalty": 300
+  },
+  "embedding": {
+   "text_size": 8,
+   "text_penalty": 300
+  }
+ },
+ "development_result": "No text model beat the type model on development data. The strongest text penalty tried was always chosen. TF-IDF came closest and is the primary text model.",
+ "power": {
+  "test_groups": 513,
+  "expected_se_percent": 0.670617,
+  "smallest_gain_seen_80_percent_of_the_time": 1.87773
+ }
+}

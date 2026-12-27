@@ -3,10 +3,8 @@ import pytest
 import events as ev
 import store
 
-T0 = 1_710_000_000_000
-
-
-NAMES = {"PEPE", "SHIB", "ATOM", "T", "BNT", "PAXG", "W", "JST", "GAS", "HNT", "ALPHA", "LUNA", "AI", "BTC"}
+NAMES = {"PEPE", "SHIB", "ATOM", "T", "BNT", "PAXG", "W", "JST", "IP", "GAS", "H", "HNT", "ALPHA", "LUNA", "AI", "BTC"}
+T0 = 1_740_000_000_000
 
 
 @pytest.mark.parametrize("text, coins", [
@@ -16,6 +14,8 @@ NAMES = {"PEPE", "SHIB", "ATOM", "T", "BNT", "PAXG", "W", "JST", "GAS", "HNT", "
     ("Delisting of BNT, PAXG, and T", ["BNT", "PAXG", "T"]),
     ("To delist WBTC and JST pairs", ["JST"]),               # W is not quoted in BTC here
     ("Discount rates for TUSD change", []),                  # a dollar coin, not T
+    ("Discontinuation of  IP  as Collateral", ["IP"]),
+    ("Discontinuation of H, HNT as collateral", ["H", "HNT"]),
     ("Network fees: GAS costs explained", []),               # a word, not the coin
     ("OKX to list AI/USDT for spot", ["AI"]),
     ("BTC and ATOM futures", ["ATOM"]),                      # bitcoin is the yardstick
@@ -38,7 +38,7 @@ def test_kinds(title, kind):
 
 
 def notice(i, hours, coins, source="bybit", kind="delist_perp"):
-    return dict(id=str(i), published=hours * ev.HOUR, coins=coins, source=source, type=kind)
+    return dict(id=str(i), published=T0 + hours * ev.HOUR, coins=coins, source=source, type=kind)
 
 
 def test_copies_share_a_group_and_only_the_first_counts():
@@ -74,3 +74,19 @@ def test_an_edit_adds_a_version_and_keeps_the_first():
     assert store.save(db, store.parse_bybit(bybit()), 20, False) == []
     assert len(store.save(db, store.parse_bybit(bybit(title="Delisting of A postponed")), 30, False)) == 1
     assert db.execute("select first_receipt from versions order by 1").fetchall() == [(10,), (30,)]
+
+
+def test_watch_survives_one_exchange_failing(capsys):
+    import json
+
+    import watch
+    db = store.connect(":memory:")
+
+    def get(url):
+        if "okx" in url:
+            raise OSError("down")
+        return json.dumps(bybit()).encode()
+
+    before = store.now_ms()
+    rows = watch.poll(db, False, get)
+    assert len(rows) == 1 and rows[0]["first_receipt"] >= before and "okx" in capsys.readouterr().out

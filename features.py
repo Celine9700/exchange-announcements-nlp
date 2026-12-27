@@ -1,3 +1,4 @@
+"""Inputs known at decision time, outcomes after it, and text turned into numbers."""
 from __future__ import annotations
 
 import datetime as dt
@@ -124,7 +125,7 @@ KEYWORDS = {
     "postpone": r"postpon|delay|on hold", "done": r"complet|resum|successful|resolved|has listed",
     "suspend": r"suspen|halt", "migration": r"migrat|swap and|rebrand|redenominat", "fork": r"hard ?fork",
     "zone": r"innovation zone", "premarket": r"pre-?market", "margin": r"margin", "collateral": r"collateral|loan",
-    "spot": r"\bspot\b", "coin_margined": r"usd-margined|crypto-margined|coin-margined",
+    "spot": r"\bspot\b", "coin_margined": r"usd-margined|crypto-margined|coin-margined|x-perp",
     "funding": r"funding", "risk_limit": r"risk limit|position tier", "tick": r"tick size|order quantit",
     "open_interest": r"open interest", "insurance": r"insurance fund", "update": r"\bupdate",
     "selected": r"selected|several|\.\.\.", "token_support": r"no longer support",
@@ -160,7 +161,7 @@ def keyword_row(text: str, at: int) -> list[float]:
 
 def mask(text: str, names) -> str:
     """Hide coin names, dates and numbers so a model cannot simply remember a coin or a month."""
-    text = text.replace("USD\u24c8", "USD")
+    text = re.sub(r"\bX-Perps?\b", "xperp", text).replace("USD\u24c8", "USD")
     text = re.sub(r"\b[A-Z0-9]{1,15}?[/\-_]?(?:USDT|USDC|USDE|USD|PERP)(?:PERP)?\b", COIN_WORD, text)
     text = re.sub(r"\(\$?[A-Z0-9]{1,15}\)", COIN_WORD, text)
 

@@ -67,7 +67,7 @@ def depth_minutes(csv: bytes, day: str) -> np.ndarray:
     """Per-minute mean depth within 1%, bid share and snapshot count."""
     out = np.full((1440, 3), np.nan, np.float32)
     out[:, 2] = 0
-    table = (pl.read_csv(io.BytesIO(csv), dtypes={"percentage": pl.Float64, "notional": pl.Float64})
+    table = (pl.read_csv(io.BytesIO(csv), schema_overrides={"percentage": pl.Float64, "notional": pl.Float64})
              .filter(pl.col("percentage").abs() == 1.0)
              .with_columns(pl.col("timestamp").str.to_datetime("%Y-%m-%d %H:%M:%S"))
              .filter(pl.col("timestamp").dt.strftime("%Y-%m-%d") == day)
@@ -88,9 +88,8 @@ def depth_minutes(csv: bytes, day: str) -> np.ndarray:
 def candle_minutes(csv: bytes, day: str) -> np.ndarray:
     out = np.full((1440, 5), np.nan, np.float32)
     header = not csv[:1].isdigit()
-    table = pl.read_csv(io.BytesIO(csv), has_header=header, infer_schema_length=0)
-    table = table.select(
-        pl.col(table.columns[0]).cast(pl.Int64), *[pl.col(table.columns[i]).cast(pl.Float64) for i in (1, 2, 3, 4, 7)]).to_numpy()
+    table = pl.read_csv(io.BytesIO(csv), has_header=header, infer_schema_length=0).select(
+        pl.nth(0).cast(pl.Int64), *[pl.nth(i).cast(pl.Float64) for i in (1, 2, 3, 4, 7)]).to_numpy()
     stamp = table[:, 0].copy()
     if stamp[0] > 1e14:  # microseconds
         stamp /= 1000

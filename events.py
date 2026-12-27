@@ -4,16 +4,13 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+from collections import defaultdict
 
 from store import DATA, ROOT, connect
 
 HOUR = 3_600_000
 DAY = 24 * HOUR
-
-
 QUOTES = r"(?:USDT|USDC|USDE|USD|PERP|EUR|BTC|ETH|USDⓈ)"
-
-
 KINDS = {
     "bybit": {"new_crypto", "delistings", "maintenance_updates"},
     "okx": {"announcements-new-listings", "announcements-delistings", "announcements-others",
@@ -22,25 +19,21 @@ KINDS = {
 }
 # Products that are not trading or network changes.
 SKIP = re.compile(r"\bconvert\b|byvotes|savings|\bearn\b(?!.*(perpetual|margin))|dual investment|dual asset|"
-                  r"discount buy|staking|\bweb3\b|\bIDO\b|launchpool|launchpad|copy trading|"
+                  r"discount buy|staking|\bweb3\b|\bIDO\b|launchpool|launchpad|bybit alpha|copy trading|"
                   r"airdrop|\bcard\b|\bp2p\b|terms & conditions|trading bot|competition|\bMT5\b|equity|equities|"
                   r"tradfi", re.I)
-PERP = re.compile(r"perp|future|contract|swaps\b", re.I)
+PERP = re.compile(r"perp|future|contract|swaps\b|\bX-Perps", re.I)
 TYPES = ["delist_perp", "delist_other", "list_perp", "list_other", "risk", "network"]
 FAMILY = {"delist_perp": "delist", "delist_other": "delist", "list_perp": "list", "list_other": "list",
           "risk": "risk", "network": "network"}
-
-
 # Capital-letter words that are also tickers. These count only next to a quote currency,
 # in brackets, or inside a list of other tickers.
 # Bitcoin and ether are the market yardstick, and USDC is a dollar, so none is an event coin.
 MARKET = {"BTC", "ETH", "USDC"}
 WORDS = set("AI API APR APY ETF NFT DEX CEX VIP UTC NEW ALL AND FOR THE TO IN ON OF AT IS IT OR BY AN AS BE "
             "WE US ME ID IP GAS ONE SUN HOT NOT HIGH OPEN HOME TRADE PORTAL PEOPLE BOND ZONE TOP UP GO "
-            "USDT USDC USD USDE EUR UTA OKX OKB BYBIT NOW LIVE ALPHA SPOT MOVE SAFE REAL PUMP BIG TIME "
-            "MAIN TURBO CASH GAME POWER PLAY FUN WIN KEY RED".split())
-
-
+            "USDT USDC USD USDE EUR UTA OKX OKB BYBIT TIA2 NOW LIVE ALPHA SPOT MOVE SAFE REAL PUMP BIG TIME "
+            "MAIN TURBO CASH GAME LINK2 POWER PLAY FUN WIN KEY RED".split())
 ALIAS = {"LUNA2": "LUNA", "BEAMX": "BEAM", "RONIN": "RON", "DODOX": "DODO", "XBT": "BTC"}
 
 
@@ -52,7 +45,7 @@ def base_name(ticker: str) -> str:
 
 
 def coin_table() -> dict[str, dict]:
-    """Coin name to Binance symbol and the days its depth files exist."""
+    """Coin name to Binance symbol and the days its depth files exist. Tokenised shares are left out."""
     return json.loads((ROOT / "coins.json").read_text())
 
 
@@ -93,7 +86,7 @@ def extract(text: str, names) -> list[str]:
     found: dict[str, int] = {}
 
     # Dollar coins such as TUSD look like "T against USD".
-    text = re.sub(r"\b(?:TUSD|FDUSD|PYUSD|BUSD|GUSD|SUSD)\b", "stablecoin", text)
+    text = re.sub(r"\b(?:TUSD|FDUSD|PYUSD|RLUSD|BUSD|GUSD|SUSD|XUSD|USD1)\b", "stablecoin", text)
 
     def add(raw: str, at: int) -> None:
         name = base_name(raw)
